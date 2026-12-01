@@ -21,4 +21,5 @@ public abstract class Combatant {
     public int getVidaMax() { return vidaMax; }
     public void setVida(int vida) { this.vida = Math.max(0, Math.min(vida, vidaMax)); }
 
+
 }

@@ -12,5 +12,6 @@ public class Player extends Combatant {
     }
 
     public List<Card> getMao() { return mao; }
+
 }
 

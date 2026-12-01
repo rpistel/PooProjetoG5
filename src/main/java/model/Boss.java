@@ -8,5 +8,6 @@ public class Boss extends Combatant{
         super(vidaMax);
         this.elemento = elemento;
         this.dano = dano;
+
     }
 }
