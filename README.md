@@ -1,7 +1,7 @@
 Combo_shift/
 └── src/
     ├── main/
-    │   ├── java/com/elementalboss/
+    │   ├── java/com/combo_shift/
     │   │   ├── Main.java
     │   │   ├── model/
     │   │   │   ├── Combatant.java
