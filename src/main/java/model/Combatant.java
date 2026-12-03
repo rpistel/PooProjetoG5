@@ -1,25 +1,25 @@
 package model;
 
 public abstract class Combatant {
-    private int vida;
-    private int vidaMax;
+    private int life;
+    private int lifeMax;
 
     public Combatant(int vidaMax) {
-        this.vidaMax = vidaMax;
-        this.vida = vidaMax;
+        this.lifeMax = vidaMax;
+        this.life = vidaMax;
     }
 
-    public void receberDano(int valor) {
-        this.vida = Math.max(0, this.vida - valor);
+    public void takeDamage(int valor) {
+        this.life = Math.max(0, this.life - valor);
     }
 
-    public boolean estaVivo() {
-        return this.vida > 0;
+    public boolean itAlive() {
+        return this.life > 0;
     }
 
-    public int getVida() { return vida; }
-    public int getVidaMax() { return vidaMax; }
-    public void setVida(int vida) { this.vida = Math.max(0, Math.min(vida, vidaMax)); }
+    public int getLife() { return life; }
+    public int getLifeMax() { return lifeMax; }
+    public void setLife(int vida) { this.life = Math.max(0, Math.min(vida, lifeMax)); }
 
 
 }
