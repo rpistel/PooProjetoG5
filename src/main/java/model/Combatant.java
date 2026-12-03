@@ -5,8 +5,8 @@ public abstract class Combatant {
     private int lifeMax;
 
     public Combatant(int vidaMax) {
-        this.lifeMax = vidaMax;
-        this.life = vidaMax;
+        this.lifeMax = lifeMax;
+        this.life = lifeMax;
     }
 
     public void takeDamage(int valor) {
