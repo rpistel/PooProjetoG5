@@ -5,5 +5,5 @@ public enum Element {
     FOGO,
     ERVA,
     PEDRA,
-    TROVAO,
+    TROVAO
 }
