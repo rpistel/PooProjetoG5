@@ -1,8 +1,7 @@
 package model;
 
 public enum Fase {
-    Roll,
-    Attack,
-    Discard,
-    Wait
+    ACTIONS,
+    WAITING_ROLL,
+    GAME_OVER
 }
