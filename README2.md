@@ -3,16 +3,16 @@ skinparam classAttributeIconSize 0
 hide empty members
 
 abstract class Combatant {
--vida: int
--vidaMax: int
-+receberDano(valor: int)
-+estaVivo(): boolean
+-life: int
+-lifeMax: int
++takeDamage(valor: int)
++itAlive(): boolean
 }
 class Player { -mao: List<Card> }
 class Boss {
 -elemento: Element
--dano: int
-+mudarElemento()
+-damage: int
++changeElemento()
 }
 class Card {
 -id: int
