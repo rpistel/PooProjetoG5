@@ -1,7 +1,7 @@
 package model;
 
-public enum Fase {
+public enum Phase {
     ACTIONS,
-    WAITING_ROLL,
+    WAITING_FOR_ROLL,
     GAME_OVER
 }

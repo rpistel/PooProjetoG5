@@ -7,13 +7,12 @@ class GameEngine {
 +playCard(card: Card)
 +discardCard(card: Card)
 +attack()
-+bossAttack()
++endRound()
 +checkEnd()
 }
 class DeckService {
 +createDeck(): List<Card>
-+draw(n: int): List<Card>
-+refillTable(state: GameState)
++draw(n: int, state: GameState): List<Card>
 +recycleDiscard(state: GameState)
 }
 class DiceService {
@@ -49,6 +48,6 @@ CombatService ..> ComboRule
 CombatService ..> Difficulty
 ScoreService ..> Score
 ScoreService ..> GameState
-GameEngine ..> InvalidMoveException : lança
-CombatService ..> InvalidMoveException : lança
+GameEngine ..> InvalidMoveException : throws
+CombatService ..> InvalidMoveException : throws
 @enduml

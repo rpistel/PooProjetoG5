@@ -2,24 +2,36 @@ package model;
 
 public abstract class Combatant {
     private int life;
-    private int lifeMax;
+    private final int lifeMax;
 
-    public Combatant(int vidaMax) {
-        this.lifeMax = lifeMax;
-        this.life = lifeMax;
+    public Combatant(int maxLife) {
+        if (maxLife <= 0) {
+            throw new IllegalArgumentException("Maximum life must be positive");
+        }
+        this.lifeMax = maxLife;
+        this.life = maxLife;
     }
 
-    public void takeDamage(int valor) {
-        this.life = Math.max(0, this.life - valor);
+    public void takeDamage(int damage) {
+        if (damage < 0) {
+            throw new IllegalArgumentException("Damage cannot be negative");
+        }
+        this.life = Math.max(0, this.life - damage);
     }
 
-    public boolean itAlive() {
-        return this.life > 0;
+    public boolean isAlive() {
+        return life > 0;
     }
 
-    public int getLife() { return life; }
-    public int getLifeMax() { return lifeMax; }
-    public void setLife(int vida) { this.life = Math.max(0, Math.min(vida, lifeMax)); }
+    public int getLife() {
+        return life;
+    }
 
+    public int getLifeMax() {
+        return lifeMax;
+    }
 
+    public void setLife(int life) {
+        this.life = Math.max(0, Math.min(life, lifeMax));
+    }
 }

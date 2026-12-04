@@ -5,52 +5,58 @@ hide empty members
 abstract class Combatant {
 -life: int
 -lifeMax: int
-+takeDamage(valor: int)
-+itAlive(): boolean
++takeDamage(damage: int)
++isAlive(): boolean
 }
-class Player { -mao: List<Card> }
+class Player {
+-hand: List<Card>
+}
 class Boss {
--elemento: Element
+-element: Element
 -damage: int
-+changeElemento()
++changeElement()
 }
 class Card {
 -id: int
--elemento: Element
--valor: int
+-element: Element
+-value: int
 }
 enum Element {
-AGUA
-FOGO
-ERVA
-PEDRA
-AR
-TROVAO
-+vence(outro: Element): boolean
-+seguinte(): Element
+WATER
+FIRE
+GRASS
+ROCK
+AIR
+THUNDER
++beats(other: Element): boolean
++next(): Element
 }
 enum Difficulty {
-FACIL
-NORMAL
-DIFICIL
-+getVidaBoss(): int
-+getMultiplicador(): double
+EASY
+MEDIUM
+HARD
++getBossLife(): int
++getMultiplier(): double
 }
-enum Fase
+enum Phase {
+ACTIONS
+WAITING_FOR_ROLL
+GAME_OVER
+}
 class ComboRule {
--nome: String
--multiplicador: double
+-name: String
+-multiplier: double
 }
 class Score {
--pontos: int
-+somar(pontos: int)
+-points: int
++add(points: int)
 }
 class GameState {
--mesa: List<Card>
--baralho: List<Card>
--descarte: List<Card>
--ronda: int
--fase: Fase
+-table: List<Card>
+-deck: List<Card>
+-discard: List<Card>
+-round: int
+-phase: Phase
 }
 
 Combatant <|-- Player
@@ -60,7 +66,7 @@ GameState *-- Boss
 GameState *-- Score
 GameState *-- Card
 GameState --> Difficulty
-GameState --> Fase
+GameState --> Phase
 Player o-- Card
 Card --> Element
 Boss --> Element

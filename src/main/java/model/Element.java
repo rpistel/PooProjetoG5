@@ -1,5 +1,6 @@
 package model;
 
+import java.util.Objects;
 import java.util.Random;
 
 public enum Element {
@@ -23,7 +24,7 @@ public enum Element {
     }
 
     public Element beatenBy() {
-        return ALL[(ordinal() + ALL.length - 1) % ALL.length];
+        return ALL[Math.floorMod(ordinal() - 1, ALL.length)];
     }
 
     public Element beats() {
@@ -31,22 +32,31 @@ public enum Element {
     }
 
     public boolean beats(Element other) {
-        return beats() == other;
+        return other != null && beats() == other;
+    }
+
+    public boolean winsAgainst(Element other) {
+        return beats(other);
+    }
+
+    public Element next() {
+        return beats();
     }
 
     public static Element random(Random random) {
-        return ALL[random.nextInt(ALL.length)];
+        return ALL[Objects.requireNonNull(random, "Random cannot be null").nextInt(ALL.length)];
     }
 
     public static Element randomDifferentFrom(Element previous, Random random) {
+        Objects.requireNonNull(random, "Random cannot be null");
         if (previous == null) {
             return random(random);
         }
-        Element t;
-        do {
-            t = random(random);
-        } while (t == previous);
-        return t;
+        int nextIndex = random.nextInt(ALL.length - 1);
+        if (nextIndex >= previous.ordinal()) {
+            nextIndex++;
+        }
+        return ALL[nextIndex];
     }
 
     @Override
