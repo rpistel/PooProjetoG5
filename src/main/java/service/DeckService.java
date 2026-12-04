@@ -23,10 +23,9 @@ public class DeckService {
 
     public List<Card> createDeck() {
         List<Card> deck = new ArrayList<>();
-        int id = 1;
         for (Element element : Element.values()) {
             for (int value = 1; value <= 6; value++) {
-                deck.add(new Card(id++, element, value));
+                deck.add(new Card(element, value));
             }
         }
         Collections.shuffle(deck, random);

@@ -26,9 +26,9 @@ public class ScoreService {
         int basePoints = state.getScore().getPoints();
         int remainingLife = state.getPlayer().getLife();
         int bossBonus = state.getBoss().isAlive() ? 0 : 500;
-        int roundBonus = Math.max(0, 100 - state.getRound() * 5);
+        int turnBonus = Math.max(0, 100 - state.getTurn() * 5);
         return Math.addExact(Math.addExact(basePoints, remainingLife),
-                Math.addExact(bossBonus, roundBonus));
+                Math.addExact(bossBonus, turnBonus));
     }
 
     public int readHighScore() {

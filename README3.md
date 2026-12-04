@@ -3,11 +3,9 @@ skinparam classAttributeIconSize 0
 hide empty members
 
 class GameEngine {
-+startRound()
-+playCard(card: Card)
-+discardCard(card: Card)
-+attack()
-+endRound()
++startGame()
++discardCards(cards: List<Card>)
++playCombo(cards: List<Card>): int
 +checkEnd()
 }
 class DeckService {

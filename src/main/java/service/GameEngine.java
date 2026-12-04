@@ -5,13 +5,14 @@ import model.Card;
 import model.GameState;
 import model.Phase;
 
-import java.util.ArrayList;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 public class GameEngine {
-    private static final int ACTIONS_PER_ROUND = 3;
-    private static final int HAND_SIZE = 5;
+    private static final int HAND_SIZE = 6;
 
     private final GameState state;
     private final DeckService deckService;
@@ -19,8 +20,9 @@ public class GameEngine {
     private final CombatService combatService;
     private final ScoreService scoreService;
 
-    private int actionPoints;
-    private boolean roundStarted;
+    private int rollResult;
+    private int lastBossDamage;
+    private boolean started;
 
     public GameEngine(GameState state, DeckService deckService, DiceService diceService,
                       CombatService combatService, ScoreService scoreService) {
@@ -31,78 +33,47 @@ public class GameEngine {
         this.scoreService = Objects.requireNonNull(scoreService, "Score service cannot be null");
     }
 
-    public void startRound() {
-        if (state.getPhase() == Phase.GAME_OVER || (roundStarted && state.getPhase() != Phase.WAITING_FOR_ROLL)) {
-            throw new IllegalStateException("A new round cannot start in the current game phase");
+    public void startGame() {
+        if (started || state.getPhase() == Phase.GAME_OVER) {
+            throw new IllegalStateException("The game has already started or ended");
         }
-
         if (state.getDeck().isEmpty() && state.getDiscard().isEmpty()
-                && state.getPlayer().getHand().isEmpty() && state.getTable().isEmpty()) {
+                && state.getPlayer().getHand().isEmpty()) {
             state.getDeck().addAll(deckService.createDeck());
         }
-
         drawToHandSize();
-        actionPoints = ACTIONS_PER_ROUND;
-        state.setPhase(Phase.ACTIONS);
-        roundStarted = true;
+        if (state.getPlayer().getHand().size() != HAND_SIZE) {
+            throw new IllegalStateException("The game must start with a 6-card hand");
+        }
+        started = true;
+        startTurn();
     }
 
-    public void playCard(Card card) throws InvalidMoveException {
-        requireActionsPhase();
-        requireAction();
-        if (state.getTable().size() >= 3) {
-            throw new InvalidMoveException("An attack can contain at most 3 cards");
-        }
-        if (!state.getPlayer().getHand().contains(card)) {
-            throw new InvalidMoveException("The selected card is not in your hand");
-        }
-
-        List<Card> proposedCombo = new ArrayList<>(state.getTable());
-        proposedCombo.add(card);
-        combatService.validateAttack(proposedCombo);
-        state.getPlayer().removeCard(card);
-        state.getTable().add(card);
-        actionPoints--;
+    public void discardCards(List<Card> cards) throws InvalidMoveException {
+        requirePlayerChoice();
+        validateSelectedCards(cards, 1, rollResult);
+        lastBossDamage = 0;
+        removeFromHand(cards);
+        state.getDiscard().addAll(cards);
+        drawReplacements(cards.size());
+        completeTurn();
     }
 
-    public void discardCard(Card card) throws InvalidMoveException {
-        requireActionsPhase();
-        requireAction();
-        if (!state.getPlayer().removeCard(card)) {
-            throw new InvalidMoveException("The selected card is not in your hand");
-        }
-        state.getDiscard().add(card);
-        actionPoints--;
-        drawToHandSize();
-    }
+    public int playCombo(List<Card> cards) throws InvalidMoveException {
+        requirePlayerChoice();
+        validateSelectedCards(cards, 1, rollResult);
+        combatService.validateAttack(cards);
 
-    public int attack() throws InvalidMoveException {
-        requireActionsPhase();
-        combatService.validateAttack(state.getTable());
-        int damage = combatService.calculateDamage(state.getTable(), state.getBoss(), state.getDifficulty());
-        damage += diceService.roll();
+        lastBossDamage = 0;
+        removeFromHand(cards);
+        state.getDiscard().addAll(cards);
+        drawReplacements(cards.size());
+
+        int damage = combatService.calculateDamage(cards, state.getBoss(), state.getDifficulty());
         state.getBoss().takeDamage(damage);
         state.getScore().add(damage * 10);
-        discardCombo();
-
-        if (state.getBoss().isAlive()) {
-            endRound();
-        } else {
-            finishGame();
-        }
+        completeTurn();
         return damage;
-    }
-
-    public void endRound() throws InvalidMoveException {
-        requireActionsPhase();
-        state.setPhase(Phase.WAITING_FOR_ROLL);
-        discardCombo();
-        bossAttack();
-        if (checkEnd()) {
-            return;
-        }
-        state.nextRound();
-        startRound();
     }
 
     public boolean checkEnd() {
@@ -113,31 +84,74 @@ public class GameEngine {
         return false;
     }
 
-    public int getActionPoints() {
-        return actionPoints;
+    public int getRollResult() {
+        return rollResult;
+    }
+
+    public int getLastBossDamage() {
+        return lastBossDamage;
     }
 
     public GameState getState() {
         return state;
     }
 
-    private void bossAttack() {
-        int roll = diceService.roll();
-        int damage = Math.max(1, state.getBoss().getDamage() + roll - 3);
-        state.getPlayer().takeDamage(damage);
-        state.getBoss().changeElement();
+    private void startTurn() {
+        state.setPhase(Phase.WAITING_FOR_ROLL);
+        rollResult = diceService.roll();
+        if (rollResult < 1 || rollResult > 6) {
+            throw new IllegalStateException("Dice roll must be between 1 and 6");
+        }
+        state.setPhase(Phase.PLAYER_CHOICE);
     }
 
-    private void drawToHandSize() {
-        int cardsNeeded = HAND_SIZE - state.getPlayer().getHand().size();
-        if (cardsNeeded > 0) {
-            deckService.draw(cardsNeeded, state).forEach(state.getPlayer()::addCard);
+    private void completeTurn() {
+        state.setPhase(Phase.WAITING_FOR_ROLL);
+        if (state.getBoss().isAlive()) {
+            lastBossDamage = state.getBoss().getDamage();
+            state.getPlayer().takeDamage(lastBossDamage);
+            state.getBoss().changeElement();
+        }
+        if (checkEnd()) {
+            return;
+        }
+        state.nextTurn();
+        startTurn();
+    }
+
+    private void validateSelectedCards(List<Card> cards, int minimum, int maximum)
+            throws InvalidMoveException {
+        if (cards == null || cards.size() < minimum || cards.size() > maximum) {
+            throw new InvalidMoveException("Select between " + minimum + " and " + maximum + " cards");
+        }
+        Set<Card> uniqueCards = Collections.newSetFromMap(new IdentityHashMap<>());
+        for (Card card : cards) {
+            if (card == null || !state.getPlayer().getHand().contains(card)) {
+                throw new InvalidMoveException("Every selected card must be in your hand");
+            }
+            if (!uniqueCards.add(card)) {
+                throw new InvalidMoveException("A card cannot be selected more than once");
+            }
         }
     }
 
-    private void discardCombo() {
-        state.getDiscard().addAll(state.getTable());
-        state.getTable().clear();
+    private void removeFromHand(List<Card> cards) throws InvalidMoveException {
+        for (Card card : cards) {
+            if (!state.getPlayer().removeCard(card)) {
+                throw new InvalidMoveException("A selected card is no longer in your hand");
+            }
+        }
+    }
+
+    private void drawToHandSize() {
+        drawReplacements(HAND_SIZE - state.getPlayer().getHand().size());
+    }
+
+    private void drawReplacements(int count) {
+        deckService.draw(count, state).forEach(state.getPlayer()::addCard);
+        if (state.getPlayer().getHand().size() != HAND_SIZE) {
+            throw new IllegalStateException("Unable to refill the player's hand to 6 cards");
+        }
     }
 
     private void finishGame() {
@@ -148,15 +162,9 @@ public class GameEngine {
         }
     }
 
-    private void requireActionsPhase() throws InvalidMoveException {
-        if (state.getPhase() != Phase.ACTIONS) {
-            throw new InvalidMoveException("Actions are only allowed during a player turn");
-        }
-    }
-
-    private void requireAction() throws InvalidMoveException {
-        if (actionPoints <= 0) {
-            throw new InvalidMoveException("No action points remain");
+    private void requirePlayerChoice() throws InvalidMoveException {
+        if (!started || state.getPhase() != Phase.PLAYER_CHOICE) {
+            throw new InvalidMoveException("A player choice is not available right now");
         }
     }
 }

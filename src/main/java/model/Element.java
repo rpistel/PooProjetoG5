@@ -39,6 +39,20 @@ public enum Element {
         return beats(other);
     }
 
+    public boolean isWeakAgainst(Element other) {
+        return other != null && other.beats(this);
+    }
+
+    public double damageMultiplierAgainst(Element other) {
+        if (beats(other)) {
+            return 1.5;
+        }
+        if (isWeakAgainst(other)) {
+            return 0.5;
+        }
+        return 1.0;
+    }
+
     public Element next() {
         return beats();
     }

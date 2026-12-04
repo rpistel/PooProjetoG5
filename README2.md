@@ -17,7 +17,6 @@ class Boss {
 +changeElement()
 }
 class Card {
--id: int
 -element: Element
 -value: int
 }
@@ -29,6 +28,7 @@ ROCK
 AIR
 THUNDER
 +beats(other: Element): boolean
++damageMultiplierAgainst(other: Element): double
 +next(): Element
 }
 enum Difficulty {
@@ -39,7 +39,7 @@ HARD
 +getMultiplier(): double
 }
 enum Phase {
-ACTIONS
+PLAYER_CHOICE
 WAITING_FOR_ROLL
 GAME_OVER
 }
@@ -52,10 +52,9 @@ class Score {
 +add(points: int)
 }
 class GameState {
--table: List<Card>
 -deck: List<Card>
 -discard: List<Card>
--round: int
+-turn: int
 -phase: Phase
 }
 
