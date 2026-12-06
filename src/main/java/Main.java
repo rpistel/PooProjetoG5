@@ -19,6 +19,7 @@ public class Main extends Application {
         stage.setTitle("Combo Shift");
         stage.setMinWidth(1100);
         stage.setMinHeight(700);
+        stage.setFullScreen(true);
         ScreenManager screens = new ScreenManager(stage, new ScoreService());
         screens.showMenu();
         stage.show();
