@@ -1,4 +1,4 @@
-package Controller;
+package controller;
 
 import exception.InvalidMoveException;
 import javafx.animation.PauseTransition;
