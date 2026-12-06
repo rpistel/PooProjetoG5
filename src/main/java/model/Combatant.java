@@ -4,9 +4,10 @@ public abstract class Combatant {
     private int life;
     private final int lifeMax;
 
-    public Combatant(int maxLife) {
+    /** Cria um combatente com a vida cheia */
+    protected Combatant(int maxLife) {
         if (maxLife <= 0) {
-            throw new IllegalArgumentException("Maximum life must be positive");
+            throw new IllegalArgumentException("A vida máxima tem de ser positiva");
         }
         this.lifeMax = maxLife;
         this.life = maxLife;
@@ -14,7 +15,7 @@ public abstract class Combatant {
 
     public void takeDamage(int damage) {
         if (damage < 0) {
-            throw new IllegalArgumentException("Damage cannot be negative");
+            throw new IllegalArgumentException("O dano não pode ser negativo");
         }
         this.life = Math.max(0, this.life - damage);
     }
@@ -31,7 +32,11 @@ public abstract class Combatant {
         return lifeMax;
     }
 
-    public void setLife(int life) {
-        this.life = Math.max(0, Math.min(life, lifeMax));
-    }
+    public abstract String getName();
+
+    /** Resumo do estado atual do combatente, em texto, para a interface */
+    public abstract String describeStatus();
+
+    /** Frase para o registo de combate quando o combatente sofre dano */
+    public abstract String describeHit(int damage);
 }

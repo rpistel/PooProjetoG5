@@ -12,7 +12,7 @@ public class GameState {
     private final List<Card> deck;
     private final List<Card> discard;
     private int turn;
-    private Phase phase;
+    private Fase phase;
 
     public GameState(Player player, Boss boss, Difficulty difficulty) {
         this.player = Objects.requireNonNull(player, "Player cannot be null");
@@ -22,7 +22,7 @@ public class GameState {
         this.deck = new ArrayList<>();
         this.discard = new ArrayList<>();
         this.turn = 1;
-        this.phase = Phase.WAITING_FOR_ROLL;
+        this.phase = Fase.WAITING_FOR_ROLL;
     }
 
     public Player getPlayer() { return player; }
@@ -34,6 +34,6 @@ public class GameState {
     public int getTurn() { return turn; }
     public void setTurn(int turn) { this.turn = Math.max(1, turn); }
     public void nextTurn() { turn++; }
-    public Phase getPhase() { return phase; }
-    public void setPhase(Phase phase) { this.phase = Objects.requireNonNull(phase, "Phase cannot be null"); }
+    public Fase getPhase() { return phase; }
+    public void setPhase(Fase phase) { this.phase = Objects.requireNonNull(phase, "Fase cannot be null"); }
 }

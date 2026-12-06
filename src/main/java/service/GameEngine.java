@@ -2,8 +2,8 @@ package service;
 
 import exception.InvalidMoveException;
 import model.Card;
+import model.Fase;
 import model.GameState;
-import model.Phase;
 
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -34,7 +34,7 @@ public class GameEngine {
     }
 
     public void startGame() {
-        if (started || state.getPhase() == Phase.GAME_OVER) {
+        if (started || state.getPhase() == Fase.GAME_OVER) {
             throw new IllegalStateException("The game has already started or ended");
         }
         if (state.getDeck().isEmpty() && state.getDiscard().isEmpty()
@@ -97,16 +97,16 @@ public class GameEngine {
     }
 
     private void startTurn() {
-        state.setPhase(Phase.WAITING_FOR_ROLL);
+        state.setPhase(Fase.WAITING_FOR_ROLL);
         rollResult = diceService.roll();
         if (rollResult < 1 || rollResult > 6) {
             throw new IllegalStateException("Dice roll must be between 1 and 6");
         }
-        state.setPhase(Phase.PLAYER_CHOICE);
+        state.setPhase(Fase.PLAYER_CHOICE);
     }
 
     private void completeTurn() {
-        state.setPhase(Phase.WAITING_FOR_ROLL);
+        state.setPhase(Fase.WAITING_FOR_ROLL);
         if (state.getBoss().isAlive()) {
             lastBossDamage = state.getBoss().getDamage();
             state.getPlayer().takeDamage(lastBossDamage);
@@ -155,7 +155,7 @@ public class GameEngine {
     }
 
     private void finishGame() {
-        state.setPhase(Phase.GAME_OVER);
+        state.setPhase(Fase.GAME_OVER);
         int finalScore = scoreService.calculate(state);
         if (finalScore > scoreService.readHighScore()) {
             scoreService.saveHighScore(finalScore);
@@ -163,7 +163,7 @@ public class GameEngine {
     }
 
     private void requirePlayerChoice() throws InvalidMoveException {
-        if (!started || state.getPhase() != Phase.PLAYER_CHOICE) {
+        if (!started || state.getPhase() != Fase.PLAYER_CHOICE) {
             throw new InvalidMoveException("A player choice is not available right now");
         }
     }

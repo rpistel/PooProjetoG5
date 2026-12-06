@@ -1,28 +1,28 @@
 package model;
 
 public class Score {
-    private int points;
+    private int totalDamage;
 
+    /** Cria uma pontuação a zero. */
     public Score() {
-        this(0);
+        // começa com dano total 0
     }
 
-    public Score(int points) {
-        this.points = Math.max(0, points);
+    /** Dano total causado ao boss até agora */
+    public int getTotalDamage() {
+        return totalDamage;
     }
 
-    public int getPoints() {
-        return points;
-    }
-
-    public void add(int points) {
-        if (points < 0) {
-            throw new IllegalArgumentException("Points cannot be negative");
+    /**
+     * Soma dano causado ao boss.
+     *
+     * @param damage dano a somar (não pode ser negativo)
+     * @throws IllegalArgumentException se o dano for negativo
+     */
+    public void addDamage(int damage) {
+        if (damage < 0) {
+            throw new IllegalArgumentException("O dano não pode ser negativo");
         }
-        this.points = Math.addExact(this.points, points);
-    }
-
-    public void setPoints(int points) {
-        this.points = Math.max(0, points);
+        this.totalDamage = Math.addExact(this.totalDamage, damage);
     }
 }
