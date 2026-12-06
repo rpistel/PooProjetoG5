@@ -1,135 +1,103 @@
 # Combo Shift
 
-Combo Shift is a turn-based elemental card battle game built with Java 21 and
-JavaFX. Choose a difficulty, use the result of a six-sided die to decide how
-many cards to discard or combine, and defeat the boss before your health runs
-out.
+Jogo de cartas e dados por rondas, feito em Java 21 e JavaFX para Programação
+Orientada por Objetos 2026/27. Lança o dado, gasta os pontos de ação a jogar ou
+descartar cartas elementares, forma combos e derrota o boss antes de ficares sem
+vida. O código implementa o modelo descrito no relatório do projeto.
 
-## Features
+## Executar
 
-- JavaFX title screen, difficulty selection, and compact battle screen.
-- Color-coded cards: Water (blue), Fire (red), Grass (green), Rock (brown),
-  Air (light blue), and Thunder (yellow).
-- A corner guide showing the elemental advantage cycle and damage multipliers.
-- Selectable cards, dice-based discard/combo limits, health bars, score, high
-  score, battle log, and a restart button that returns to the title screen.
-- Cards display their element and value; they do not have IDs.
-
-## Run on Windows
-
-Install a Java 21 JDK. From PowerShell in the project folder, run:
+Precisas de um JDK 21. Na pasta do projeto:
 
 ```powershell
-.\run.bat
+.\run.bat            # arranca o jogo
+.\mvnw.cmd test      # corre os testes
+.\mvnw.cmd javadoc:javadoc   # gera o JavaDoc em target/site/apidocs
 ```
 
-You can also double-click `run.bat`. On the first run, the Maven bootstrap
-downloads Maven and the project downloads its JavaFX dependencies. An internet
-connection is required for this setup; you do not need to install Maven
-separately.
+Na primeira execução o Maven e o JavaFX são descarregados (é preciso internet).
 
-To build or launch directly from PowerShell:
+## Como se joga
 
-```powershell
-.\mvnw.cmd test
-.\mvnw.cmd javafx:run
+Em cada ronda:
+
+1. **Lançar dado**: o resultado (1 a 6) são os **pontos de ação** da ronda. Não se
+   acumulam: o que não gastares perde-se no fim da ronda.
+2. Cada carta **jogada ou descartada** gasta 1 ponto de ação. Com 6 pontos podes
+   descartar até 6 cartas, ou jogar até 6, ou repartir (por exemplo descartar 2
+   e jogar 4). Cada carta descartada é substituída por outra do baralho.
+3. **Jogar** ataca o boss com as cartas selecionadas e termina a ronda.
+   **Terminar ronda** passa a vez sem atacar. A ronda também termina sozinha se
+   os pontos se esgotarem a descartar.
+4. Se o boss continuar vivo, contra-ataca e muda de elemento.
+
+A mesa tem sempre 6 cartas, tiradas de um baralho de 36 (6 elementos x valores 1 a 6).
+Quando o baralho acaba, o descarte é baralhado e passa a ser o novo baralho.
+
+### Elementos
+
+Água vence Fogo, Fogo vence Erva, Erva vence Pedra, Pedra vence Ar, Ar vence
+Trovão e Trovão vence Água. Uma carta com vantagem sobre o elemento do boss causa
+x1,5 de dano; com desvantagem, x0,5. O boss começa em Água e roda
+Fogo, Erva, Pedra, Ar, Trovão, Água no fim de cada ronda.
+
+### Dano
+
+```
+dano da carta = (6 + 2 x valor) x fator elemental x multiplicador da dificuldade
+dano do ataque = soma do dano das cartas x combo
 ```
 
-Run these commands from the project root.
+O arredondamento é feito só no fim. Combos (só se aplica o maior):
 
-## How to play
+| Combo | Condição | Multiplicador |
+|---|---|---:|
+| Par | 2 ou mais cartas com o mesmo valor | x1,2 |
+| Mesmo elemento | 2 ou mais cartas do mesmo elemento | x1,3 |
+| Trio | 3 ou mais cartas com o mesmo valor | x1,5 |
+| Quadra | 4 ou mais cartas com o mesmo valor | x2 |
 
-1. Select **Start Game**, then choose Easy, Medium, or Hard.
-2. The player starts with 100 health and six cards. At the start of each turn,
-   roll one six-sided die.
-3. Select cards and choose one action:
-   - **Discard** 1 to the number rolled. Each discarded card is replaced.
-   - **Play Combo** with 1 to the number rolled. The played cards are replaced
-     after the attack.
-4. If the boss is still alive, it retaliates and changes to the next element
-   in the cycle.
-5. Defeat the boss to win. The game ends if the player or boss runs out of
-   health.
+### Dificuldade
 
-The hand has six cards, so a roll of 6 permits selecting the entire hand.
-Combos may contain different elements.
+| Nível | Vida do boss | Dano das cartas | Contra-ataque do boss | Fator da pontuação |
+|---|---:|---:|---:|---:|
+| Fácil | 70 | x1,2 | 16 | x1,0 |
+| Normal | 100 | x1,0 | 16 | x1,5 |
+| Difícil | 140 | x0,9 | 22 | x2,0 |
 
-### Element advantages
+O jogador tem sempre 100 de vida.
 
-The cycle is:
+### Pontuação e recorde
 
-**Water > Fire > Grass > Rock > Air > Thunder > Water**
+```
+pontuação = (dano total + 5 x vida restante + 10 x rondas poupadas) x fator da dificuldade
+```
 
-An element deals **1.5x** damage against the element it beats and **0.5x**
-against the element that beats it. Otherwise, its damage multiplier is **1.0x**.
-In a mixed combo, these multipliers are applied to each card individually.
+As rondas poupadas são `10 - ronda em que a partida acabou` (entre 0 e 10). Durante o jogo o ecrã mostra o dano causado; a pontuação final aparece no ecrã de
+resultado. O recorde fica em `highscore.txt`. Se o ficheiro faltar, estiver vazio ou estragado,
+conta como 0 e o jogo continua normalmente.
 
-### Combo damage
-
-Card values are multiplied by their elemental effectiveness and added together.
-The combo-size multiplier is then applied:
-
-- Same-element combo: `1 + 0.25 × (number of cards - 1)`.
-- Mixed-element combo: `1 + 0.15 × (number of cards - 1)`.
-- A one-card combo has no additional combo-size bonus.
-
-Finally, the selected difficulty's damage multiplier is applied. Easy boosts
-player damage by 1.25x, Medium uses 1.0x, and Hard uses 0.8x.
-
-### Difficulty
-
-| Difficulty | Boss health | Player damage multiplier | Boss retaliation |
-|---|---:|---:|---:|
-| Easy | 70 | 1.25x | 16 |
-| Medium | 100 | 1.0x | 16 |
-| Hard | 140 | 0.8x | 22 |
-
-The boss starts as Water. The **Restart game** button returns to the title
-screen, where a new difficulty can be selected. The **Quit** button is on the
-title screen; the game window can also be closed normally.
-
-## Score and high score
-
-Attacks add ten points per damage dealt. The final score adds the player's
-remaining health, a 500-point boss-defeat bonus, and a turn bonus of
-`max(0, 100 - 5 × turn number)`. A new best score is saved in `highscore.txt`
-in the project folder.
-
-## Object model and architecture
-
-The game is organized into model, service, UI, and exception packages:
-
-- **`model`** contains the game state and domain objects:
-  - `Combatant` is the base class for `Player` and `Boss`.
-  - `Card` stores an element and value.
-  - `Element` defines the advantage cycle and damage effectiveness.
-  - `GameState` holds the player, boss, deck, discard pile, difficulty, score,
-    turn, and phase.
-  - `Difficulty`, `Phase`, `Score`, and `ComboRule` represent game settings and
-    combat state.
-- **`service`** contains game logic:
-  - `GameEngine` coordinates turns, card actions, retaliation, and game end.
-  - `DeckService` creates, draws, and recycles cards.
-  - `DiceService` rolls the die.
-  - `CombatService` validates combos and calculates damage.
-  - `ScoreService` calculates scores and reads/writes the high score.
-- **`org.example.Main`** builds the JavaFX screens and connects player input to
-  the game engine.
-- **`exception.InvalidMoveException`** reports invalid player actions.
-
-The PlantUML class diagrams are in [README2.md](./README2.md) (model) and
-[README3.md](./README3.md) (services).
-
-## Project structure
+## Arquitetura
 
 ```text
 src/main/java/
-  exception/       Invalid move exception
-  model/           Game state, cards, elements, player, boss, and scoring data
-  org/example/     JavaFX application and screens
-  service/         Game, deck, dice, combat, and score services
-.mvn/wrapper/      Maven bootstrap configuration
-run.bat            Windows launcher
-mvnw.cmd           Maven bootstrap/launcher
-highscore.txt      Saved best score
+  Main.java              ponto de entrada (só arranca o JavaFX)
+  model/                 dados e estado: Combatant, Player, Boss, Card, AttackCard,
+                         Element, Difficulty, Fase, ComboRule, Score, GameState
+  service/               regras: DeckService, DiceService, CombatService,
+                         ScoreService, GameEngine
+  exception/             InvalidMoveException
+  controller/            ScreenManager, MenuController, BattleController, ResultController
+src/main/resources/      main-menu.fxml, battle.fxml, result.fxml, style.css
+src/test/java/           testes JUnit 5 (service e model)
 ```
+
+Fluxo de uma ação: o utilizador clica, o controller pede a operação ao
+`GameEngine`, o motor usa os serviços e altera o `GameState`, e o controller
+atualiza a vista a partir do estado. Os controllers nunca calculam dano.
+
+Conceitos de POO usados: herança e polimorfismo (`Combatant` com
+`Player`/`Boss`, e `Card` com `AttackCard`), encapsulamento (atributos privados
+e validação), enumerações com regras (`Element`, `Difficulty`) e exceção própria
+(`InvalidMoveException`). Os diagramas PlantUML estão em
+[README2.md](./README2.md) (model) e [README3.md](./README3.md) (service e controller).

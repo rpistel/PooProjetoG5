@@ -1,73 +1,91 @@
+# Diagrama de classes: model
+
 @startuml combo-shift-model
 skinparam classAttributeIconSize 0
 hide empty members
 
 abstract class Combatant {
--life: int
--lifeMax: int
-+takeDamage(damage: int)
-+isAlive(): boolean
+  -life: int
+  -lifeMax: int
+  +takeDamage(damage: int)
+  +isAlive(): boolean
+  {abstract} +getName(): String
+  {abstract} +describeStatus(): String
+  {abstract} +describeHit(damage: int): String
 }
 class Player {
--hand: List<Card>
+  -hand: List<Card>
+  +addCard(card: Card)
+  +removeCard(card: Card): boolean
 }
 class Boss {
--element: Element
--damage: int
-+changeElement()
+  -element: Element
+  -damage: int
+  +changeElement()
 }
-class Card {
--element: Element
--value: int
+abstract class Card {
+  -element: Element
+  -value: int
+  {abstract} +baseDamage(): int
+}
+class AttackCard {
+  +baseDamage(): int
 }
 enum Element {
-WATER
-FIRE
-GRASS
-ROCK
-AIR
-THUNDER
-+beats(other: Element): boolean
-+damageMultiplierAgainst(other: Element): double
-+next(): Element
+  WATER
+  FIRE
+  GRASS
+  ROCK
+  AIR
+  THUNDER
+  +beats(other: Element): boolean
+  +damageMultiplierAgainst(other: Element): double
+  +next(): Element
 }
 enum Difficulty {
-EASY
-MEDIUM
-HARD
-+getBossLife(): int
-+getMultiplier(): double
+  EASY
+  NORMAL
+  HARD
+  +getBossLife(): int
+  +getMultiplier(): double
+  +getBossDamage(): int
+  +getScoreFactor(): double
 }
-enum Phase {
-PLAYER_CHOICE
-WAITING_FOR_ROLL
-GAME_OVER
+enum Fase {
+  WAITING_FOR_ROLL
+  PLAYER_CHOICE
+  GAME_OVER
 }
 class ComboRule {
--name: String
--multiplier: double
+  -name: String
+  -multiplier: double
+  +matches(cards: List<Card>): boolean
 }
 class Score {
--points: int
-+add(points: int)
+  -totalDamage: int
+  +addDamage(damage: int)
 }
 class GameState {
--deck: List<Card>
--discard: List<Card>
--turn: int
--phase: Phase
+  -deck: List<Card>
+  -discard: List<Card>
+  -turn: int
+  -fase: Fase
+  -roll: int
+  -actionPoints: int
 }
 
 Combatant <|-- Player
 Combatant <|-- Boss
+Card <|-- AttackCard
 GameState *-- Player
 GameState *-- Boss
 GameState *-- Score
 GameState *-- Card
 GameState --> Difficulty
-GameState --> Phase
+GameState --> Fase
 Player o-- Card
 Card --> Element
 Boss --> Element
-ComboRule --> Element
+ComboRule --> Card
 @enduml
+

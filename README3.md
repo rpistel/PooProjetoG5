@@ -1,12 +1,18 @@
-                            @startuml combo-shift-service
+# Diagrama de classes: service, controller e exception
+
+
+@startuml combo-shift-services
 skinparam classAttributeIconSize 0
 hide empty members
 
 class GameEngine {
 +startGame()
++rollDice(): int
 +discardCards(cards: List<Card>)
 +playCombo(cards: List<Card>): int
-+checkEnd()
++endRound()
++checkEnd(): boolean
++isGameOver(): boolean
 }
 class DeckService {
 +createDeck(): List<Card>
@@ -18,34 +24,40 @@ class DiceService {
 }
 class CombatService {
 +validateAttack(cards: List<Card>)
-+calculateDamage(cards: List<Card>, boss: Boss, diff: Difficulty): int
++findCombo(cards: List<Card>): Optional<ComboRule>
++calculateDamage(cards, boss, difficulty): int
 }
 class ScoreService {
 +calculate(state: GameState): int
 +readHighScore(): int
-+saveHighScore(points: int)
++saveHighScore(points: int): boolean
++updateHighScore(points: int): boolean
 }
-class GameState <<model>>
-class Card <<model>>
-class Boss <<model>>
-class ComboRule <<model>>
-class Difficulty <<model>>
-class Score <<model>>
-class InvalidMoveException <<exception>>
+class InvalidMoveException
 
+class ScreenManager {
++showMenu()
++showBattle(difficulty: Difficulty)
++showResult(state: GameState)
+}
+class MenuController
+class BattleController
+class ResultController
+
+GameEngine --> GameState
 GameEngine --> DeckService
 GameEngine --> DiceService
 GameEngine --> CombatService
 GameEngine --> ScoreService
-GameEngine --> GameState
-DeckService ..> GameState
-DeckService ..> Card
-CombatService ..> Card
-CombatService ..> Boss
-CombatService ..> ComboRule
-CombatService ..> Difficulty
-ScoreService ..> Score
-ScoreService ..> GameState
-GameEngine ..> InvalidMoveException : throws
-CombatService ..> InvalidMoveException : throws
+GameEngine ..> InvalidMoveException : lança
+CombatService ..> InvalidMoveException : lança
+BattleController --> GameEngine
+BattleController ..> InvalidMoveException : apanha
+MenuController --> ScreenManager
+BattleController --> ScreenManager
+ResultController --> ScreenManager
+ScreenManager ..> MenuController
+ScreenManager ..> BattleController
+ScreenManager ..> ResultController
 @enduml
+
