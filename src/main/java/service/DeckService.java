@@ -50,7 +50,6 @@ public class DeckService {
      * @param n     número de cartas a tirar (não negativo)
      * @param state estado do jogo com o baralho e o descarte
      * @return as cartas tiradas (menos de {@code n} só se não existirem cartas suficientes)
-     * @throws IllegalArgumentException se {@code n} for negativo
      */
     public List<Card> draw(int n, GameState state) {
         Objects.requireNonNull(state, "O estado do jogo não pode ser nulo");

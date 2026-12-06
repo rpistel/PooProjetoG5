@@ -2,6 +2,12 @@ package model;
 
 import java.util.Objects;
 
+/**
+ Uma carta do jogo, com um elemento e um valor de 1 a 6.
+ <p>É uma classe abstrata: cada tipo de carta define o seu dano base em
+ {@link #baseDamage()}. Neste momento só existe {@link AttackCard}; novos
+ tipos (cura, feitiços) acrescentam-se como subclasses sem alterar o resto.</p>
+ */
 public abstract class Card {
     /** Menor valor possível de uma carta. */
     public static final int MIN_VALUE = 1;
@@ -15,7 +21,6 @@ public abstract class Card {
      Cria uma carta.
      @param element elemento da carta (não pode ser {@code null})
      @param value   valor entre {@value #MIN_VALUE} e {@value #MAX_VALUE}
-     @throws IllegalArgumentException se o valor estiver fora do intervalo
      */
     protected Card(Element element, int value) {
         this.element = Objects.requireNonNull(element, "O elemento da carta não pode ser nulo");
@@ -26,10 +31,7 @@ public abstract class Card {
         this.value = value;
     }
 
-    /**
-     Elemento da carta.
-     @return o elemento
-     */
+
     public Element getElement() {
         return element;
     }
@@ -40,9 +42,7 @@ public abstract class Card {
 
     /**
      * Dano base da carta, antes de fator elemental, dificuldade e combo.
-     * Cada tipo de carta decide como o calcula.
-     *
-     * @return o dano base
+     * Cada tipo de carta decide como o calcula
      */
     public abstract int baseDamage();
 

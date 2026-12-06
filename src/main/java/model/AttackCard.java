@@ -1,6 +1,6 @@
 package model;
 
-public class AttackCard {
+public class AttackCard extends Card {
     private static final int BASE = 6;
     private static final int PER_VALUE = 2;
 
@@ -19,4 +19,3 @@ public class AttackCard {
         return BASE + PER_VALUE * getValue();
     }
 }
-
