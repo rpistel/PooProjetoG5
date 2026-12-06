@@ -1,0 +1,98 @@
+/* Combo Shift - aspeto de todos os ecrãs. As regras do jogo não estão aqui. */
+
+.screen {
+    -fx-background-color: #0b1220;
+    -fx-font-family: "Segoe UI";
+}
+
+.title { -fx-text-fill: #f8fafc; -fx-font-size: 42px; -fx-font-weight: bold; }
+.title-small { -fx-text-fill: #f8fafc; -fx-font-size: 30px; -fx-font-weight: bold; }
+.header-title { -fx-text-fill: #f8fafc; -fx-font-size: 19px; -fx-font-weight: bold; }
+.subtitle { -fx-text-fill: #94a3b8; -fx-font-size: 16px; }
+.score { -fx-text-fill: #f8fafc; -fx-font-size: 18px; -fx-font-weight: bold; }
+.score-big { -fx-text-fill: #f8fafc; -fx-font-size: 28px; -fx-font-weight: bold; }
+.highscore { -fx-text-fill: #facc15; -fx-font-size: 16px; -fx-font-weight: bold; }
+.record { -fx-text-fill: #4ade80; -fx-font-size: 18px; -fx-font-weight: bold; }
+.info { -fx-text-fill: #cbd5e1; -fx-font-size: 13px; }
+.status { -fx-text-fill: #facc15; -fx-font-size: 13px; }
+.health-text { -fx-text-fill: #e2e8f0; -fx-font-size: 14px; }
+.section-title { -fx-text-fill: #f8fafc; -fx-font-size: 14px; -fx-font-weight: bold; }
+.tiny-title { -fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-weight: bold; }
+.hint { -fx-text-fill: #cbd5e1; -fx-font-size: 12px; -fx-text-alignment: center; }
+.result-victory { -fx-text-fill: #4ade80; }
+.result-defeat { -fx-text-fill: #f87171; }
+
+/* Botões */
+.menu-button {
+    -fx-pref-width: 240px; -fx-pref-height: 50px;
+    -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;
+}
+.action-button {
+    -fx-pref-height: 54px; -fx-min-width: 150px; -fx-padding: 0 18 0 18;
+    -fx-text-overrun: clip;
+    -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;
+    -fx-background-radius: 10;
+}
+.small-button {
+    -fx-background-color: #334155; -fx-text-fill: white;
+    -fx-font-weight: bold; -fx-background-radius: 8;
+}
+.btn-blue { -fx-background-color: #2563eb; }
+.btn-green { -fx-background-color: #15803d; }
+.btn-red { -fx-background-color: #b91c1c; }
+.btn-gray { -fx-background-color: #475569; }
+.btn-stone { -fx-background-color: #78716c; }
+.action-button:disabled { -fx-opacity: 0.55; }
+
+/* Barras de vida */
+.boss-bar { -fx-accent: #dc2626; }
+.player-bar { -fx-accent: #16a34a; }
+
+/* Dado */
+.die {
+    -fx-background-color: #f8fafc; -fx-text-fill: #0b1220;
+    -fx-font-size: 34px; -fx-font-weight: bold;
+    -fx-alignment: center; -fx-background-radius: 10;
+}
+
+/* Elementos: o mesmo estilo serve para cartas e para o emblema do boss. */
+.element-water   { -fx-background-color: #2563eb; }
+.element-fire    { -fx-background-color: #dc2626; }
+.element-grass   { -fx-background-color: #16a34a; }
+.element-rock    { -fx-background-color: #8b5e3c; }
+.element-air     { -fx-background-color: #7dd3fc; }
+.element-thunder { -fx-background-color: #facc15; }
+
+.element-water .label, .element-fire .label, .element-grass .label, .element-rock .label,
+.element-water.label, .element-fire.label, .element-grass.label, .element-rock.label {
+    -fx-text-fill: #ffffff;
+}
+.element-air .label, .element-thunder .label,
+.element-air.label, .element-thunder.label {
+    -fx-text-fill: #0b1220;
+}
+
+.boss-badge {
+    -fx-font-size: 16px; -fx-font-weight: bold;
+    -fx-padding: 12 20 12 20; -fx-background-radius: 10;
+}
+
+/* Cartas */
+.card {
+    -fx-pref-width: 112px; -fx-min-width: 112px; -fx-max-width: 112px;
+    -fx-pref-height: 142px; -fx-min-height: 142px; -fx-max-height: 142px;
+    -fx-background-radius: 12; -fx-border-radius: 12;
+    -fx-border-color: transparent; -fx-border-width: 4;
+    -fx-padding: 4;
+}
+.card:selected { -fx-border-color: #f8fafc; }
+.card-element { -fx-font-size: 15px; -fx-font-weight: bold; }
+.card-value { -fx-font-size: 34px; -fx-font-weight: bold; }
+.card-damage { -fx-font-size: 11px; }
+
+/* Painel lateral e registo */
+.guide {
+    -fx-background-color: #111827; -fx-background-radius: 12;
+    -fx-padding: 14 8 14 8;
+}
+.log { -fx-control-inner-background: #111827; -fx-text-fill: #cbd5e1; }
