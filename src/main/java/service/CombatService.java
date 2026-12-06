@@ -1,60 +1,117 @@
 package service;
 
+
 import exception.InvalidMoveException;
 import model.Boss;
 import model.Card;
 import model.ComboRule;
 import model.Difficulty;
-import model.Element;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
+
+import java.util.*;
 
 public class CombatService {
-    private static final int MAX_ATTACK_SIZE = 6;
-    private static final ComboRule SAME_ELEMENT_BONUS = new ComboRule("Same element", 0.25);
-    private static final ComboRule MIXED_ELEMENT_BONUS = new ComboRule("Mixed elements", 0.15);
+    /** Número máximo de cartas num ataque */
+    public static final int MAX_ATTACK_SIZE = 6;
 
-    public void validateAttack(List<Card> cards) throws InvalidMoveException {
-        if (cards == null || cards.isEmpty()) {
-            throw new InvalidMoveException("Select at least one card");
-        }
-        if (cards.size() > MAX_ATTACK_SIZE) {
-            throw new InvalidMoveException("An attack cannot contain more than 6 cards");
-        }
-        if (cards.stream().anyMatch(Objects::isNull)) {
-            throw new InvalidMoveException("An attack cannot contain an empty card slot");
-        }
+    /** Quatro ou mais cartas com o mesmo valor: x2. */
+    public static final ComboRule QUAD = new ComboRule("Quadra", 2.0,
+            cards -> highestValueCount(cards) >= 4);
+    /** Três ou mais cartas com o mesmo valor: x1,5. */
+    public static final ComboRule TRIO = new ComboRule("Trio", 1.5,
+            cards -> highestValueCount(cards) >= 3);
+    /** Duas ou mais cartas com o mesmo valor: x1,2. */
+    public static final ComboRule PAIR = new ComboRule("Par", 1.2,
+            cards -> highestValueCount(cards) >= 2);
+    /** Duas ou mais cartas, todas do mesmo elemento: x1,3. */
+    public static final ComboRule SAME_ELEMENT = new ComboRule("Mesmo elemento", 1.3,
+            cards -> cards.size() >= 2
+                    && cards.stream().allMatch(c -> c.getElement() == cards.get(0).getElement()));
 
+    private static final List<ComboRule> COMBO_RULES = List.of(QUAD, TRIO, SAME_ELEMENT, PAIR);
+
+    public CombatService() {
+        // sem estado para inicializar
     }
 
-    public int calculateDamage(List<Card> cards, Boss boss, Difficulty difficulty) {
-        Objects.requireNonNull(cards, "Cards cannot be null");
-        Objects.requireNonNull(boss, "Boss cannot be null");
-        Objects.requireNonNull(difficulty, "Difficulty cannot be null");
-        if (cards.isEmpty()) {
-            throw new IllegalArgumentException("At least one card is required to calculate damage");
+    /**
+     * Verifica se um conjunto de cartas pode ser jogado como ataque.
+     *
+     * @param cards cartas escolhidas
+     * @throws InvalidMoveException se estiver vazio, tiver mais de 6 cartas ou uma carta nula
+     */
+    public void validateAttack(List<Card> cards) throws InvalidMoveException {
+        if (cards == null || cards.isEmpty()) {
+            throw new InvalidMoveException("Seleciona pelo menos uma carta.");
         }
+        if (cards.size() > MAX_ATTACK_SIZE) {
+            throw new InvalidMoveException(
+                    "Um ataque não pode ter mais de " + MAX_ATTACK_SIZE + " cartas.");
+        }
+        if (cards.stream().anyMatch(Objects::isNull)) {
+            throw new InvalidMoveException("Um ataque não pode ter uma carta vazia.");
+        }
+    }
+
+    /**
+     * Descobre o combo que as cartas formam. Se vários se aplicam, devolve o de
+     * maior multiplicador.
+     *
+     * @param cards cartas jogadas
+     * @return o combo aplicável, ou vazio se não formam nenhum
+     */
+    public Optional<ComboRule> findCombo(List<Card> cards) {
+        Objects.requireNonNull(cards, "As cartas não podem ser nulas");
+        ComboRule best = null;
+        for (ComboRule rule : COMBO_RULES) {
+            if (rule.matches(cards)
+                    && (best == null || rule.getMultiplier() > best.getMultiplier())) {
+                best = rule;
+            }
+        }
+        return Optional.ofNullable(best);
+    }
+
+    /**
+     * Calcula o dano total de um ataque ao boss.
+     *
+     * @param cards      cartas jogadas (1 a 6)
+     * @param boss       o boss atacado (o seu elemento atual define as vantagens)
+     * @param difficulty nível de dificuldade (multiplica o dano)
+     * @return o dano, arredondado e nunca inferior a 1
+     * @throws IllegalArgumentException se as cartas não formarem um ataque válido
+     */
+    public int calculateDamage(List<Card> cards, Boss boss, Difficulty difficulty) {
+        Objects.requireNonNull(cards, "As cartas não podem ser nulas");
+        Objects.requireNonNull(boss, "O boss não pode ser nulo");
+        Objects.requireNonNull(difficulty, "A dificuldade não pode ser nula");
         try {
             validateAttack(cards);
         } catch (InvalidMoveException exception) {
             throw new IllegalArgumentException(exception.getMessage(), exception);
         }
 
-        double baseDamage = cards.stream()
-                .mapToDouble(card -> card.getValue()
-                        * card.getElement().damageMultiplierAgainst(boss.getElement()))
-                .sum();
-
-        boolean sameElement = cards.stream().allMatch(card -> card.getElement() == cards.get(0).getElement());
-        double comboMultiplier = 1.0;
-        if (sameElement && cards.size() >= 2) {
-            comboMultiplier += SAME_ELEMENT_BONUS.getMultiplier() * (cards.size() - 1);
-        } else if (cards.size() >= 2) {
-            comboMultiplier += MIXED_ELEMENT_BONUS.getMultiplier() * (cards.size() - 1);
+        double base = 0;
+        for (Card card : cards) {
+            base += card.baseDamage()
+                    * card.getElement().damageMultiplierAgainst(boss.getElement())
+                    * difficulty.getMultiplier();
         }
+        double comboMultiplier = findCombo(cards).map(ComboRule::getMultiplier).orElse(1.0);
+        return Math.max(1, (int) Math.round(base * comboMultiplier));
+    }
 
-        double damage = baseDamage * comboMultiplier * difficulty.getMultiplier();
-        return Math.max(1, (int) Math.round(damage));
+    private static int highestValueCount(List<Card> cards) {
+        Map<Integer, Integer> counts = new HashMap<>();
+        int highest = 0;
+        for (Card card : cards) {
+            highest = Math.max(highest, counts.merge(card.getValue(), 1, Integer::sum));
+        }
+        return highest;
     }
 }
