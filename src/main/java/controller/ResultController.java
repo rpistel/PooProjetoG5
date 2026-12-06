@@ -43,8 +43,8 @@ public class ResultController {
         detailLabel.setText(victory
                 ? "Derrotaste o boss na ronda " + state.getTurn() + " (" + difficulty.label() + ")."
                 : "O boss venceu na ronda " + state.getTurn() + " (" + difficulty.label() + ").");
-        scoreLabel.setText("Pontuação: " + state.getFinalScore());
-        highScoreLabel.setText("Recorde: " + scoreService.readHighScore());
+        scoreLabel.setText("PONTUAÇÃO · " + state.getFinalScore());
+        highScoreLabel.setText("RECORDE · " + scoreService.readHighScore());
         recordLabel.setVisible(state.isNewHighScore());
         recordLabel.setManaged(state.isNewHighScore());
     }

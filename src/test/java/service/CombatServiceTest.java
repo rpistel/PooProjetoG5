@@ -53,4 +53,21 @@ class CombatServiceTest {
 
         assertEquals(8, combatService.calculateDamage(cards, boss, Difficulty.NORMAL));
     }
+
+    @Test
+    void comboPreviewOnlyShowsComboFromTheWinningElement() {
+        Boss boss = new Boss(100, Element.WATER, 10);
+        List<Card> winningElementCombo = List.of(
+                new AttackCard(Element.THUNDER, 2),
+                new AttackCard(Element.THUNDER, 2),
+                new AttackCard(Element.FIRE, 3));
+        List<Card> losingElementCombo = List.of(
+                new AttackCard(Element.THUNDER, 2),
+                new AttackCard(Element.FIRE, 3),
+                new AttackCard(Element.FIRE, 3));
+
+        assertEquals(CombatService.SAME_ELEMENT,
+                combatService.findComboForAttack(winningElementCombo, boss).orElseThrow());
+        assertTrue(combatService.findComboForAttack(losingElementCombo, boss).isEmpty());
+    }
 }

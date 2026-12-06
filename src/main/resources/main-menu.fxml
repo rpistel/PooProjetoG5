@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.StackPane?>
@@ -7,19 +8,30 @@
 
 <StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
            fx:controller="controller.MenuController" styleClass="screen">
-    <VBox fx:id="mainPane" alignment="CENTER" spacing="18" maxWidth="360">
+    <VBox fx:id="mainPane" alignment="CENTER" spacing="18" maxWidth="450"
+          styleClass="menu-card">
+        <padding><Insets top="44" right="54" bottom="44" left="54"/></padding>
+        <Label text="✦" styleClass="title-mark"/>
         <Label text="COMBO SHIFT" styleClass="title"/>
-        <Label text="Cria combos elementares. Derrota o boss." styleClass="subtitle"/>
-        <Button text="Jogar" onAction="#onPlay" styleClass="menu-button, btn-blue"/>
-        <Button text="Sair" onAction="#onQuit" styleClass="menu-button, btn-gray"/>
-        <Label fx:id="highScoreLabel" text="Recorde: 0" styleClass="highscore"/>
+        <Label text="A arena aguarda o teu próximo movimento." styleClass="subtitle"/>
+        <VBox alignment="CENTER" spacing="12" styleClass="menu-actions">
+            <Button text="ENTRAR NA ARENA" onAction="#onPlay" styleClass="menu-button"/>
+            <Button text="SAIR DO JOGO" onAction="#onQuit" styleClass="small-button"/>
+        </VBox>
+        <Label fx:id="highScoreLabel" text="RECORDE · 0" styleClass="highscore"/>
     </VBox>
-    <VBox fx:id="difficultyPane" alignment="CENTER" spacing="16" maxWidth="360" visible="false" managed="false">
-        <Label text="ESCOLHE A DIFICULDADE" styleClass="title-small"/>
-        <Label text="Escolhe o desafio para começar." styleClass="subtitle"/>
-        <Button text="Fácil" onAction="#onEasy" styleClass="menu-button, btn-green"/>
-        <Button text="Normal" onAction="#onNormal" styleClass="menu-button, btn-blue"/>
-        <Button text="Difícil" onAction="#onHard" styleClass="menu-button, btn-red"/>
-        <Button text="Voltar" onAction="#onBack" styleClass="menu-button, btn-gray"/>
+
+    <VBox fx:id="difficultyPane" alignment="CENTER" spacing="14" maxWidth="450"
+          visible="false" managed="false" styleClass="menu-card">
+        <padding><Insets top="36" right="54" bottom="36" left="54"/></padding>
+        <Label text="ESCOLHE O DESAFIO" styleClass="title-small"/>
+        <Label text="O guardião ganha vida em cada nível." styleClass="subtitle"/>
+        <Button text="FÁCIL     ·     60 VIDA" onAction="#onEasy"
+                styleClass="difficulty-card, difficulty-easy"/>
+        <Button text="NORMAL  ·     80 VIDA" onAction="#onNormal"
+                styleClass="difficulty-card, difficulty-normal"/>
+        <Button text="DIFÍCIL    ·   100 VIDA" onAction="#onHard"
+                styleClass="difficulty-card, difficulty-hard"/>
+        <Button text="VOLTAR" onAction="#onBack" styleClass="small-button"/>
     </VBox>
 </StackPane>

@@ -1,98 +1,273 @@
-/* Combo Shift - aspeto de todos os ecrãs. As regras do jogo não estão aqui. */
-
 .screen {
-    -fx-background-color: #0b1220;
+    -fx-background-color: linear-gradient(to bottom right, #0d1418, #151e22 52%, #0c1317);
     -fx-font-family: "Segoe UI";
 }
+.title {
+    -fx-text-fill: #f5f0df;
+    -fx-font-size: 46px;
+    -fx-font-weight: 900;
+}
+.title-small {
+    -fx-text-fill: #f5f0df;
+    -fx-font-size: 30px;
+    -fx-font-weight: 900;
+}
+.header-title {
+    -fx-text-fill: #e8dfc7;
+    -fx-font-size: 16px;
+    -fx-font-weight: 900;
+}
+.title-mark {
+    -fx-text-fill: #e7bd63;
+    -fx-font-size: 24px;
+    -fx-font-weight: 900;
+}
+.subtitle { -fx-text-fill: #9eada9; -fx-font-size: 15px; }
+.score { -fx-text-fill: #efc66d; -fx-font-size: 16px; -fx-font-weight: bold; }
+.score-big { -fx-text-fill: #efc66d; -fx-font-size: 32px; -fx-font-weight: 900; }
+.highscore { -fx-text-fill: #d2b778; -fx-font-size: 13px; -fx-font-weight: bold; }
+.record { -fx-text-fill: #8fe0aa; -fx-font-size: 18px; -fx-font-weight: bold; }
+.info { -fx-text-fill: #a7b5b1; -fx-font-size: 11px; -fx-font-weight: bold; }
+.status { -fx-text-fill: #e8c879; -fx-font-size: 11px; -fx-font-weight: 900; }
+.health-text { -fx-text-fill: #e9eee7; -fx-font-size: 13px; -fx-font-weight: bold; }
+.eyebrow, .tiny-title {
+    -fx-text-fill: #9eada9;
+    -fx-font-size: 10px;
+    -fx-font-weight: 900;
+}
+.hint { -fx-text-fill: #aab8b2; -fx-font-size: 10px; }
+.result-victory { -fx-text-fill: #8fe0aa; }
+.result-defeat { -fx-text-fill: #ee8b7d; }
 
-.title { -fx-text-fill: #f8fafc; -fx-font-size: 42px; -fx-font-weight: bold; }
-.title-small { -fx-text-fill: #f8fafc; -fx-font-size: 30px; -fx-font-weight: bold; }
-.header-title { -fx-text-fill: #f8fafc; -fx-font-size: 19px; -fx-font-weight: bold; }
-.subtitle { -fx-text-fill: #94a3b8; -fx-font-size: 16px; }
-.score { -fx-text-fill: #f8fafc; -fx-font-size: 18px; -fx-font-weight: bold; }
-.score-big { -fx-text-fill: #f8fafc; -fx-font-size: 28px; -fx-font-weight: bold; }
-.highscore { -fx-text-fill: #facc15; -fx-font-size: 16px; -fx-font-weight: bold; }
-.record { -fx-text-fill: #4ade80; -fx-font-size: 18px; -fx-font-weight: bold; }
-.info { -fx-text-fill: #cbd5e1; -fx-font-size: 13px; }
-.status { -fx-text-fill: #facc15; -fx-font-size: 13px; }
-.health-text { -fx-text-fill: #e2e8f0; -fx-font-size: 14px; }
-.section-title { -fx-text-fill: #f8fafc; -fx-font-size: 14px; -fx-font-weight: bold; }
-.tiny-title { -fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-weight: bold; }
-.hint { -fx-text-fill: #cbd5e1; -fx-font-size: 12px; -fx-text-alignment: center; }
-.result-victory { -fx-text-fill: #4ade80; }
-.result-defeat { -fx-text-fill: #f87171; }
-
-/* Botões */
+.menu-card, .result-card {
+    -fx-background-color: linear-gradient(to bottom right, #25363b, #17262d);
+    -fx-background-radius: 22;
+    -fx-border-color: #50615b;
+    -fx-border-width: 1;
+    -fx-border-radius: 22;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.48), 32, 0.25, 0, 14);
+}
 .menu-button {
-    -fx-pref-width: 240px; -fx-pref-height: 50px;
-    -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;
+    -fx-pref-width: 260px;
+    -fx-pref-height: 52px;
+    -fx-text-fill: #f6f1e3;
+    -fx-font-size: 15px;
+    -fx-font-weight: 900;
+    -fx-background-color: linear-gradient(to bottom, #c59b4e, #98723a);
+    -fx-background-radius: 11;
+}
+.difficulty-card {
+    -fx-pref-width: 300px;
+    -fx-pref-height: 56px;
+    -fx-background-color: #273a3e;
+    -fx-background-radius: 11;
+    -fx-border-color: #52635b;
+    -fx-border-radius: 11;
+    -fx-border-width: 1;
+    -fx-text-fill: #eee8d7;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+.difficulty-easy { -fx-border-color: #71966d; }
+.difficulty-normal { -fx-border-color: #6a9c99; }
+.difficulty-hard { -fx-border-color: #bb765c; }
+.small-button {
+    -fx-background-color: #2a3b3e;
+    -fx-text-fill: #c4cfca;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 9 15 9 15;
+    -fx-border-color: #475b57;
+    -fx-border-radius: 8;
 }
 .action-button {
-    -fx-pref-height: 54px; -fx-min-width: 150px; -fx-padding: 0 18 0 18;
-    -fx-text-overrun: clip;
-    -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;
-    -fx-background-radius: 10;
+    -fx-pref-height: 46px;
+    -fx-min-width: 112px;
+    -fx-padding: 0 14 0 14;
+    -fx-text-fill: #f4f0e2;
+    -fx-font-size: 11px;
+    -fx-font-weight: 900;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-border-color: rgba(255,255,255,0.12);
 }
-.small-button {
-    -fx-background-color: #334155; -fx-text-fill: white;
-    -fx-font-weight: bold; -fx-background-radius: 8;
+.menu-button:hover, .action-button:hover, .small-button:hover, .difficulty-card:hover {
+    -fx-opacity: 0.86;
+    -fx-cursor: hand;
 }
-.btn-blue { -fx-background-color: #2563eb; }
-.btn-green { -fx-background-color: #15803d; }
-.btn-red { -fx-background-color: #b91c1c; }
-.btn-gray { -fx-background-color: #475569; }
-.btn-stone { -fx-background-color: #78716c; }
-.action-button:disabled { -fx-opacity: 0.55; }
+.btn-blue { -fx-background-color: linear-gradient(to bottom, #328f89, #226761); }
+.btn-green { -fx-background-color: linear-gradient(to bottom, #68a66d, #417c51); }
+.btn-red { -fx-background-color: linear-gradient(to bottom, #b97856, #87503d); }
+.btn-gray { -fx-background-color: #35484a; }
+.btn-stone { -fx-background-color: #625e50; }
+.action-button:disabled { -fx-opacity: 0.38; }
 
-/* Barras de vida */
-.boss-bar { -fx-accent: #dc2626; }
-.player-bar { -fx-accent: #16a34a; }
-
-/* Dado */
+.battlefield {
+    -fx-min-height: 240px;
+    -fx-pref-height: 250px;
+    -fx-max-height: 270px;
+    -fx-background-color: linear-gradient(to bottom right, #111b20, #1b282b 52%, #11181c);
+    -fx-background-radius: 4;
+    -fx-padding: 4 22 8 22;
+}
+.battle-screen.theme-water {
+    -fx-background-color: linear-gradient(to bottom right, #09131a, #10232d 48%, #0c171e);
+}
+.battle-screen.theme-fire {
+    -fx-background-color: linear-gradient(to bottom right, #160e0e, #2a1716 48%, #120f11);
+}
+.battle-screen.theme-grass {
+    -fx-background-color: linear-gradient(to bottom right, #0d1510, #1b291a 48%, #101812);
+}
+.battle-screen.theme-rock {
+    -fx-background-color: linear-gradient(to bottom right, #141310, #27231b 48%, #151412);
+}
+.battle-screen.theme-air {
+    -fx-background-color: linear-gradient(to bottom right, #0e1518, #1b2929 48%, #11191b);
+}
+.battle-screen.theme-thunder {
+    -fx-background-color: linear-gradient(to bottom right, #15130c, #29240f 48%, #14130e);
+}
+.battlefield.theme-water {
+    -fx-background-color: linear-gradient(to right, #10212a, #193542 48%, #10212a);
+}
+.battlefield.theme-fire {
+    -fx-background-color: linear-gradient(to right, #211312, #351e1b 48%, #211312);
+}
+.battlefield.theme-grass {
+    -fx-background-color: linear-gradient(to right, #142016, #23321f 48%, #142016);
+}
+.battlefield.theme-rock {
+    -fx-background-color: linear-gradient(to right, #1d1b16, #302a20 48%, #1d1b16);
+}
+.battlefield.theme-air {
+    -fx-background-color: linear-gradient(to right, #121d1f, #21302e 48%, #121d1f);
+}
+.battlefield.theme-thunder {
+    -fx-background-color: linear-gradient(to right, #211e11, #342c16 48%, #211e11);
+}
+.boss-title {
+    -fx-text-fill: #f3ead4;
+    -fx-font-size: 27px;
+    -fx-font-weight: 900;
+}
+.combat-rule {
+    -fx-text-fill: #a8b7ad;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+.wheel-panel { -fx-padding: 3 6 3 6; }
+.wheel-hint { -fx-text-fill: #879992; -fx-font-size: 9px; -fx-font-weight: bold; }
+.boss-bar, .player-bar {
+    -fx-pref-height: 11px;
+    -fx-background-color: #0c171b;
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+}
+.boss-bar .bar {
+    -fx-background-color: linear-gradient(to right, #c36552, #e58b65);
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+}
+.player-bar .bar {
+    -fx-background-color: linear-gradient(to right, #459c70, #8ac578);
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+}
+.player-bar .track, .boss-bar .track {
+    -fx-background-color: #0c171b;
+    -fx-background-radius: 8;
+}
+.action-dock {
+    -fx-min-height: 82px;
+    -fx-background-color: rgba(12, 22, 26, 0.12);
+    -fx-padding: 8 4 8 4;
+}
 .die {
-    -fx-background-color: #f8fafc; -fx-text-fill: #0b1220;
-    -fx-font-size: 34px; -fx-font-weight: bold;
-    -fx-alignment: center; -fx-background-radius: 10;
+    -fx-background-color: linear-gradient(to bottom right, #f3d890, #bf9347);
+    -fx-text-fill: #243136;
+    -fx-font-size: 29px;
+    -fx-font-weight: 900;
+    -fx-alignment: center;
+    -fx-background-radius: 13;
+    -fx-border-color: #f1d89b;
+    -fx-border-radius: 13;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0.2, 0, 4);
 }
 
-/* Elementos: o mesmo estilo serve para cartas e para o emblema do boss. */
-.element-water   { -fx-background-color: #2563eb; }
-.element-fire    { -fx-background-color: #dc2626; }
-.element-grass   { -fx-background-color: #16a34a; }
-.element-rock    { -fx-background-color: #8b5e3c; }
-.element-air     { -fx-background-color: #7dd3fc; }
-.element-thunder { -fx-background-color: #facc15; }
-
+.element-water { -fx-background-color: linear-gradient(to bottom right, #245066, #142e3c); }
+.element-fire { -fx-background-color: linear-gradient(to bottom right, #713a2d, #3c211f); }
+.element-grass { -fx-background-color: linear-gradient(to bottom right, #45633b, #263d2b); }
+.element-rock { -fx-background-color: linear-gradient(to bottom right, #65563e, #3b3429); }
+.element-air { -fx-background-color: linear-gradient(to bottom right, #587c79, #304a49); }
+.element-thunder { -fx-background-color: linear-gradient(to bottom right, #806529, #4a3b1b); }
 .element-water .label, .element-fire .label, .element-grass .label, .element-rock .label,
 .element-water.label, .element-fire.label, .element-grass.label, .element-rock.label {
-    -fx-text-fill: #ffffff;
+    -fx-text-fill: #fff8e9;
 }
-.element-air .label, .element-thunder .label,
-.element-air.label, .element-thunder.label {
-    -fx-text-fill: #0b1220;
+.element-air .label, .element-thunder .label, .element-air.label, .element-thunder.label {
+    -fx-text-fill: #1d3034;
 }
-
-.boss-badge {
-    -fx-font-size: 16px; -fx-font-weight: bold;
-    -fx-padding: 12 20 12 20; -fx-background-radius: 10;
-}
-
-/* Cartas */
 .card {
-    -fx-pref-width: 112px; -fx-min-width: 112px; -fx-max-width: 112px;
-    -fx-pref-height: 142px; -fx-min-height: 142px; -fx-max-height: 142px;
-    -fx-background-radius: 12; -fx-border-radius: 12;
-    -fx-border-color: transparent; -fx-border-width: 4;
-    -fx-padding: 4;
+    -fx-pref-width: 102px;
+    -fx-min-width: 102px;
+    -fx-max-width: 102px;
+    -fx-pref-height: 144px;
+    -fx-min-height: 144px;
+    -fx-max-height: 144px;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-color: rgba(225, 228, 213, 0.25);
+    -fx-border-width: 1;
+    -fx-padding: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.28), 8, 0.12, 0, 3);
+    -fx-cursor: hand;
 }
-.card:selected { -fx-border-color: #f8fafc; }
-.card-element { -fx-font-size: 15px; -fx-font-weight: bold; }
-.card-value { -fx-font-size: 34px; -fx-font-weight: bold; }
-.card-damage { -fx-font-size: 11px; }
-
-/* Painel lateral e registo */
-.guide {
-    -fx-background-color: #111827; -fx-background-radius: 12;
-    -fx-padding: 14 8 14 8;
+.card:hover {
+    -fx-translate-y: -4;
+    -fx-border-color: #d7c68e;
 }
-.log { -fx-control-inner-background: #111827; -fx-text-fill: #cbd5e1; }
+.card:selected {
+    -fx-translate-y: -8;
+    -fx-border-color: #e7d28f;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(218, 187, 105, 0.32), 12, 0.18, 0, 3);
+}
+.card:focused { -fx-background-insets: 0; }
+.card-sigil {
+    -fx-font-size: 20px;
+    -fx-font-weight: 900;
+}
+.card-value {
+    -fx-font-size: 53px;
+    -fx-font-weight: 900;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 4, 0.2, 0, 2);
+}
+.card-element { -fx-font-size: 10px; -fx-font-weight: 900; }
+.element-water .card-sigil, .element-water .card-element,
+.element-fire .card-sigil, .element-fire .card-element,
+.element-grass .card-sigil, .element-grass .card-element,
+.element-rock .card-sigil, .element-rock .card-element { -fx-text-fill: #fff8e9; }
+.element-air .card-sigil, .element-air .card-element,
+.element-thunder .card-sigil, .element-thunder .card-element { -fx-text-fill: #1d3034; }
+.combo-callout {
+    -fx-text-fill: #f3d48b;
+    -fx-font-size: 12px;
+    -fx-font-weight: 900;
+    -fx-padding: 6 16 6 16;
+    -fx-background-color: rgba(197, 155, 78, 0.16);
+    -fx-background-radius: 18;
+    -fx-border-color: rgba(239, 198, 109, 0.62);
+    -fx-border-radius: 18;
+}
+.log {
+    -fx-control-inner-background: #17272b;
+    -fx-text-fill: #aab8b2;
+    -fx-font-size: 10px;
+    -fx-background-radius: 8;
+    -fx-border-color: #344a49;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+}
+.log .content { -fx-background-color: #17272b; }

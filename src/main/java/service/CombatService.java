@@ -82,6 +82,19 @@ public class CombatService {
     }
 
     /**
+     * Finds the combo that will actually affect damage for this attack.
+     * Cards of losing elements are ignored, just as they are for damage.
+     */
+    public Optional<ComboRule> findComboForAttack(List<Card> cards, Boss boss) {
+        Objects.requireNonNull(cards, "As cartas não podem ser nulas");
+        Objects.requireNonNull(boss, "O boss não pode ser nulo");
+        if (cards.isEmpty()) {
+            return Optional.empty();
+        }
+        return findCombo(strongestElementCards(cards, boss));
+    }
+
+    /**
      * Calcula o dano total de um ataque ao boss.
      *
      * @param cards      cartas jogadas (1 a 6)
@@ -100,8 +113,20 @@ public class CombatService {
             throw new IllegalArgumentException(exception.getMessage(), exception);
         }
 
+        List<Card> attackCards = strongestElementCards(cards, boss);
+        double base = attackCards.stream()
+                .mapToDouble(Card::baseDamage)
+                .sum() * attackCards.get(0).getElement()
+                .damageMultiplierAgainst(boss.getElement()) * difficulty.getMultiplier();
+        double comboMultiplier = findCombo(attackCards)
+                .map(ComboRule::getMultiplier).orElse(1.0);
+        return Math.max(1, (int) Math.round(base * comboMultiplier));
+    }
+
+    private List<Card> strongestElementCards(List<Card> cards, Boss boss) {
         double bestElementMultiplier = -1;
-        double bestDamage = 0;
+        double bestDamage = -1;
+        List<Card> bestCards = List.of();
         for (Element element : Element.values()) {
             List<Card> matchingCards = cards.stream()
                     .filter(card -> card.getElement() == element)
@@ -113,7 +138,7 @@ public class CombatService {
             double elementMultiplier = element.damageMultiplierAgainst(boss.getElement());
             double base = matchingCards.stream()
                     .mapToDouble(Card::baseDamage)
-                    .sum() * elementMultiplier * difficulty.getMultiplier();
+                    .sum() * elementMultiplier;
             double comboMultiplier = findCombo(matchingCards)
                     .map(ComboRule::getMultiplier).orElse(1.0);
             double damage = base * comboMultiplier;
@@ -121,9 +146,10 @@ public class CombatService {
                     || (elementMultiplier == bestElementMultiplier && damage > bestDamage)) {
                 bestElementMultiplier = elementMultiplier;
                 bestDamage = damage;
+                bestCards = matchingCards;
             }
         }
-        return Math.max(1, (int) Math.round(bestDamage));
+        return bestCards;
     }
 
     private static boolean hasSingleElement(List<Card> cards) {

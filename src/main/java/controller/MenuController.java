@@ -29,7 +29,7 @@ public class MenuController {
      */
     void init(ScreenManager screens, ScoreService scoreService) {
         this.screens = screens;
-        highScoreLabel.setText("Recorde: " + scoreService.readHighScore());
+        highScoreLabel.setText("RECORDE · " + scoreService.readHighScore());
         showMainPane();
     }
 
