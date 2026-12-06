@@ -27,8 +27,8 @@ public class ScreenManager {
 
     /**
      Cria o gestor de ecrãs.
-     @param stage        janela principal
-     @param scoreService serviço partilhado pela aplicação para o recorde
+      -  janela principal
+      -  serviço partilhado pela aplicação para o recorde
      */
     public ScreenManager(Stage stage, ScoreService scoreService) {
         this.stage = Objects.requireNonNull(stage, "A janela não pode ser nula");
@@ -45,7 +45,6 @@ public class ScreenManager {
 
     /**
      Começa uma nova partida e mostra o ecrã de jogo.
-     @param difficulty nível de dificuldade escolhido
      */
     public void showBattle(Difficulty difficulty) {
         FXMLLoader loader = load("/battle.fxml");

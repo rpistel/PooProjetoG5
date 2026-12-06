@@ -1,4 +1,4 @@
-import controller.ScreenManager;
+import Controller.ScreenManager;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import service.ScoreService;
