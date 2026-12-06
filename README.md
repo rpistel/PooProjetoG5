@@ -44,7 +44,7 @@ em Água e roda Fogo, Erva, Pedra, Ar, Trovão, Água no fim de cada ronda.
 ### Dano
 
 ```
-dano da carta = (5 + valor) x fator elemental x multiplicador da dificuldade
+dano da carta = valor apresentado x fator elemental
 dano do ataque = dano do elemento escolhido x combo
 ```
 
@@ -64,9 +64,11 @@ aplica o maior combo. O arredondamento é feito só no fim:
 
 | Nível | Vida do jogador | Vida do boss | Dano das cartas | Contra-ataque do boss | Fator da pontuação |
 |---|---:|---:|---:|---:|---:|
-| Fácil | 120 | 80 | x1,1 | 12 | x1,0 |
-| Normal | 100 | 100 | x1,0 | 16 | x1,5 |
-| Difícil | 100 | 130 | x0,9 | 20 | x2,0 |
+| Fácil | 100 | 60 | x1,0 | 16 | x1,0 |
+| Normal | 100 | 80 | x1,0 | 16 | x1,0 |
+| Difícil | 100 | 100 | x1,0 | 16 | x1,0 |
+
+A dificuldade altera apenas a vida do boss.
 
 ### Pontuação e recorde
 

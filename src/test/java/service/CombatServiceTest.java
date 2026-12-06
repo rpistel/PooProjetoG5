@@ -18,7 +18,7 @@ class CombatServiceTest {
     @Test
     void sameElementAsBossDealsHalfDamage() {
         Boss boss = new Boss(100, Element.WATER, 10);
-        List<Card> cards = List.of(new AttackCard(Element.WATER, 1));
+        List<Card> cards = List.of(new AttackCard(Element.WATER, 6));
 
         assertEquals(0.5, Element.WATER.damageMultiplierAgainst(Element.WATER));
         assertEquals(3, combatService.calculateDamage(cards, boss, Difficulty.NORMAL));
@@ -31,7 +31,7 @@ class CombatServiceTest {
                 new AttackCard(Element.THUNDER, 1),
                 new AttackCard(Element.FIRE, 6));
 
-        assertEquals(9, combatService.calculateDamage(cards, boss, Difficulty.NORMAL));
+        assertEquals(2, combatService.calculateDamage(cards, boss, Difficulty.NORMAL));
     }
 
     @Test
@@ -51,6 +51,6 @@ class CombatServiceTest {
                 new AttackCard(Element.THUNDER, 2),
                 new AttackCard(Element.FIRE, 6));
 
-        assertEquals(27, combatService.calculateDamage(cards, boss, Difficulty.NORMAL));
+        assertEquals(8, combatService.calculateDamage(cards, boss, Difficulty.NORMAL));
     }
 }

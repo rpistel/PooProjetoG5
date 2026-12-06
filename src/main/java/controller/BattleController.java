@@ -238,9 +238,7 @@ public class BattleController {
             elementLabel.getStyleClass().add("card-element");
             Label valueLabel = new Label(Integer.toString(card.getValue()));
             valueLabel.getStyleClass().add("card-value");
-            Label damageLabel = new Label("dano " + card.baseDamage());
-            damageLabel.getStyleClass().add("card-damage");
-            VBox face = new VBox(6, elementLabel, valueLabel, damageLabel);
+            VBox face = new VBox(6, elementLabel, valueLabel);
             face.setAlignment(javafx.geometry.Pos.CENTER);
             button.setGraphic(face);
             button.setOnAction(event -> updateControls());

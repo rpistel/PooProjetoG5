@@ -6,23 +6,30 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class BalanceTest {
     @Test
-    void attackCardDamageScalesModeratelyWithValue() {
-        assertEquals(6, new AttackCard(Element.WATER, 1).baseDamage());
-        assertEquals(11, new AttackCard(Element.WATER, 6).baseDamage());
+    void attackCardDamageEqualsDisplayedValue() {
+        for (int value = Card.MIN_VALUE; value <= Card.MAX_VALUE; value++) {
+            assertEquals(value, new AttackCard(Element.WATER, value).baseDamage());
+        }
     }
 
     @Test
-    void difficultiesProvideDistinctSurvivalAndBossStats() {
-        assertEquals(120, Difficulty.EASY.getPlayerLife());
-        assertEquals(80, Difficulty.EASY.getBossLife());
-        assertEquals(12, Difficulty.EASY.getBossDamage());
+    void difficultyOnlyChangesBossHealth() {
+        assertEquals(100, Difficulty.EASY.getPlayerLife());
+        assertEquals(60, Difficulty.EASY.getBossLife());
+        assertEquals(16, Difficulty.EASY.getBossDamage());
+        assertEquals(1.0, Difficulty.EASY.getMultiplier());
+        assertEquals(1.0, Difficulty.EASY.getScoreFactor());
 
         assertEquals(100, Difficulty.NORMAL.getPlayerLife());
-        assertEquals(100, Difficulty.NORMAL.getBossLife());
+        assertEquals(80, Difficulty.NORMAL.getBossLife());
         assertEquals(16, Difficulty.NORMAL.getBossDamage());
+        assertEquals(1.0, Difficulty.NORMAL.getMultiplier());
+        assertEquals(1.0, Difficulty.NORMAL.getScoreFactor());
 
         assertEquals(100, Difficulty.HARD.getPlayerLife());
-        assertEquals(130, Difficulty.HARD.getBossLife());
-        assertEquals(20, Difficulty.HARD.getBossDamage());
+        assertEquals(100, Difficulty.HARD.getBossLife());
+        assertEquals(16, Difficulty.HARD.getBossDamage());
+        assertEquals(1.0, Difficulty.HARD.getMultiplier());
+        assertEquals(1.0, Difficulty.HARD.getScoreFactor());
     }
 }

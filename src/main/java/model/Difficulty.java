@@ -1,12 +1,12 @@
 package model;
 
 public enum Difficulty {
-    /** Fácil: mais vida para o jogador e contra-ataques mais fracos. */
-    EASY("Fácil", 120, 80, 1.1, 12, 1.0),
-    /** Normal: valores equilibrados para uma partida padrão. */
-    NORMAL("Normal", 100, 100, 1.0, 16, 1.5),
-    /** Difícil: boss mais resistente e contra-ataques mais fortes. */
-    HARD("Difícil", 100, 130, 0.9, 20, 2.0);
+    /** Fácil: o boss tem menos vida. */
+    EASY("Fácil", 100, 60, 1.0, 16, 1.0),
+    /** Normal: o boss tem vida intermédia. */
+    NORMAL("Normal", 100, 80, 1.0, 16, 1.0),
+    /** Difícil: o boss tem mais vida. */
+    HARD("Difícil", 100, 100, 1.0, 16, 1.0);
 
     private final String label;
     private final int playerLife;
@@ -44,7 +44,7 @@ public enum Difficulty {
         return bossLife;
     }
 
-    /** Multiplicador aplicado ao dano de cada carta do jogador */
+    /** Multiplicador do dano das cartas (igual em todas as dificuldades). */
     public double getMultiplier() {
         return multiplier;
     }

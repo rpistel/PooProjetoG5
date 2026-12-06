@@ -1,9 +1,6 @@
 package model;
 
 public class AttackCard extends Card {
-    private static final int BASE = 5;
-    private static final int PER_VALUE = 1;
-
     /**
      * Cria uma carta de ataque.
      *
@@ -16,6 +13,6 @@ public class AttackCard extends Card {
 
     @Override
     public int baseDamage() {
-        return BASE + PER_VALUE * getValue();
+        return getValue();
     }
 }

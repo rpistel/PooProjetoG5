@@ -86,7 +86,7 @@ public class CombatService {
      *
      * @param cards      cartas jogadas (1 a 6)
      * @param boss       o boss atacado (o seu elemento atual define as vantagens)
-     * @param difficulty nível de dificuldade (multiplica o dano)
+     * @param difficulty nível de dificuldade (não altera o dano das cartas)
      * @return o dano, arredondado e nunca inferior a 1
      * @throws IllegalArgumentException se as cartas não formarem um ataque válido
      */
