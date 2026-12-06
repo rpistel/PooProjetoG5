@@ -1,5 +1,6 @@
 package controller;
 
+
 import exception.InvalidMoveException;
 import javafx.animation.FadeTransition;
 import javafx.animation.PauseTransition;
@@ -14,6 +15,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -59,9 +61,8 @@ public class BattleController {
     @FXML private HBox handBox;
     @FXML private Label statusLabel;
     @FXML private Label comboLabel;
-    @FXML private Canvas bossArtworkCanvas;
     @FXML private BorderPane battleRoot;
-    @FXML private HBox battlefield;
+    @FXML private StackPane battlefield;
     @FXML private Label rollLabel;
     @FXML private Label rollHintLabel;
     @FXML private Label playerHealthLabel;
@@ -300,196 +301,10 @@ public class BattleController {
         displayedBossElement = element;
         setThemeStyle(battleRoot, element);
         setThemeStyle(battlefield, element);
-        drawBossArtwork(element);
-        FadeTransition fade = new FadeTransition(Duration.millis(320), bossArtworkCanvas);
-        fade.setFromValue(0.35);
-        fade.setToValue(1.0);
-        fade.play();
         FadeTransition screenFade = new FadeTransition(Duration.millis(260), battlefield);
         screenFade.setFromValue(0.76);
         screenFade.setToValue(1.0);
         screenFade.play();
-    }
-
-    private void drawBossArtwork(Element element) {
-        GraphicsContext graphics = bossArtworkCanvas.getGraphicsContext2D();
-        double centerX = bossArtworkCanvas.getWidth() / 2;
-        double centerY = bossArtworkCanvas.getHeight() / 2 + 5;
-        Color primary = Color.web(bossPrimary(element));
-        Color light = Color.web(bossHighlight(element));
-        graphics.clearRect(0, 0, bossArtworkCanvas.getWidth(), bossArtworkCanvas.getHeight());
-
-        graphics.setFill(new javafx.scene.paint.RadialGradient(
-                0, 0, centerX, centerY, 112, false,
-                javafx.scene.paint.CycleMethod.NO_CYCLE,
-                new javafx.scene.paint.Stop(0, new Color(
-                        primary.getRed(), primary.getGreen(), primary.getBlue(), 0.32)),
-                new javafx.scene.paint.Stop(1, new Color(
-                        primary.getRed(), primary.getGreen(), primary.getBlue(), 0.0))));
-        graphics.fillOval(centerX - 100, centerY - 100, 200, 200);
-        graphics.setStroke(new Color(light.getRed(), light.getGreen(), light.getBlue(), 0.5));
-        graphics.setLineWidth(1.4);
-        graphics.strokeOval(centerX - 88, centerY - 88, 176, 176);
-        graphics.setStroke(new Color(light.getRed(), light.getGreen(), light.getBlue(), 0.22));
-        graphics.strokeOval(centerX - 99, centerY - 99, 198, 198);
-
-        drawBossElementFeatures(graphics, element, centerX, centerY, primary, light);
-
-        graphics.setFill(Color.web("#101a1e"));
-        graphics.fillOval(centerX - 48, centerY + 5, 96, 93);
-        graphics.setFill(primary.darker());
-        graphics.fillRoundRect(centerX - 43, centerY - 13, 86, 93, 28, 28);
-        graphics.setFill(primary);
-        graphics.fillRoundRect(centerX - 35, centerY - 35, 70, 64, 24, 24);
-        graphics.setFill(light);
-        graphics.fillRoundRect(centerX - 29, centerY - 31, 58, 12, 8, 8);
-
-        graphics.setFill(Color.web("#182326"));
-        graphics.fillOval(centerX - 22, centerY - 5, 44, 27);
-        graphics.setFill(Color.web("#f5d894"));
-        graphics.fillOval(centerX - 15, centerY + 4, 7, 5);
-        graphics.fillOval(centerX + 8, centerY + 4, 7, 5);
-        graphics.setStroke(new Color(light.getRed(), light.getGreen(), light.getBlue(), 0.9));
-        graphics.setLineWidth(2);
-        graphics.strokeLine(centerX - 9, centerY + 15, centerX + 9, centerY + 15);
-        graphics.setFill(light);
-        graphics.fillOval(centerX - 5, centerY - 51, 10, 10);
-        graphics.setFill(new Color(light.getRed(), light.getGreen(), light.getBlue(), 0.7));
-        graphics.fillOval(centerX - 54, centerY + 23, 18, 30);
-        graphics.fillOval(centerX + 36, centerY + 23, 18, 30);
-    }
-
-    private void drawBossElementFeatures(GraphicsContext graphics, Element element,
-                                         double x, double y, Color primary, Color light) {
-        graphics.setFill(primary);
-        graphics.setStroke(light);
-        graphics.setLineWidth(5);
-        switch (element) {
-            case WATER -> {
-                drawPolygon(graphics, new double[]{x - 34, x - 65, x - 45, x - 20},
-                        new double[]{y - 11, y - 48, y - 40, y - 23});
-                drawPolygon(graphics, new double[]{x + 34, x + 65, x + 45, x + 20},
-                        new double[]{y - 11, y - 48, y - 40, y - 23});
-                graphics.setStroke(light);
-                graphics.setLineWidth(4);
-                graphics.strokeArc(x - 73, y + 33, 146, 44, 15, 150, javafx.scene.shape.ArcType.OPEN);
-                graphics.strokeArc(x - 60, y + 43, 120, 32, 190, 145, javafx.scene.shape.ArcType.OPEN);
-                graphics.setFill(light);
-                graphics.fillOval(x - 70, y - 23, 9, 9);
-                graphics.fillOval(x + 61, y - 4, 7, 7);
-            }
-            case FIRE -> {
-                drawPolygon(graphics, new double[]{x - 33, x - 48, x - 43, x - 24},
-                        new double[]{y - 21, y - 70, y - 39, y - 30});
-                drawPolygon(graphics, new double[]{x - 10, x - 18, x - 7},
-                        new double[]{y - 30, y - 66, y - 37});
-                drawPolygon(graphics, new double[]{x + 33, x + 48, x + 43, x + 24},
-                        new double[]{y - 21, y - 70, y - 39, y - 30});
-                drawPolygon(graphics, new double[]{x + 10, x + 18, x + 7},
-                        new double[]{y - 30, y - 66, y - 37});
-                graphics.setFill(light);
-                graphics.fillOval(x - 62, y + 31, 23, 23);
-                graphics.fillOval(x + 39, y + 31, 23, 23);
-            }
-            case GRASS -> {
-                drawPolygon(graphics, new double[]{x - 34, x - 58, x - 45, x - 23},
-                        new double[]{y - 18, y - 58, y - 55, y - 28});
-                drawPolygon(graphics, new double[]{x + 34, x + 58, x + 45, x + 23},
-                        new double[]{y - 18, y - 58, y - 55, y - 28});
-                graphics.setStroke(light);
-                graphics.setLineWidth(4);
-                graphics.strokeLine(x - 56, y + 54, x - 71, y + 10);
-                graphics.strokeLine(x + 56, y + 54, x + 71, y + 10);
-                drawLeaf(graphics, x - 66, y + 15, -35, primary, light);
-                drawLeaf(graphics, x + 66, y + 15, 35, primary, light);
-                graphics.setFill(primary);
-                graphics.fillOval(x - 48, y + 15, 19, 34);
-                graphics.fillOval(x + 29, y + 15, 19, 34);
-            }
-            case ROCK -> {
-                drawPolygon(graphics, new double[]{x - 47, x - 59, x - 49, x - 34},
-                        new double[]{y + 6, y - 33, y - 57, y - 14});
-                drawPolygon(graphics, new double[]{x + 47, x + 59, x + 49, x + 34},
-                        new double[]{y + 6, y - 33, y - 57, y - 14});
-                drawPolygon(graphics, new double[]{x - 25, x - 21, x - 9},
-                        new double[]{y - 35, y - 65, y - 33});
-                drawPolygon(graphics, new double[]{x + 25, x + 21, x + 9},
-                        new double[]{y - 35, y - 65, y - 33});
-                graphics.setFill(light);
-                graphics.fillPolygon(new double[]{x - 12, x - 8, x - 3, x - 11},
-                        new double[]{y - 57, y - 68, y - 56, y - 49}, 4);
-            }
-            case AIR -> {
-                graphics.setStroke(primary);
-                graphics.setLineWidth(12);
-                graphics.beginPath();
-                graphics.moveTo(x - 30, y - 7);
-                graphics.bezierCurveTo(x - 98, y - 72, x - 82, y + 40, x - 40, y + 38);
-                graphics.stroke();
-                graphics.beginPath();
-                graphics.moveTo(x + 30, y - 7);
-                graphics.bezierCurveTo(x + 98, y - 72, x + 82, y + 40, x + 40, y + 38);
-                graphics.stroke();
-                graphics.setStroke(light);
-                graphics.setLineWidth(3);
-                graphics.strokeArc(x - 83, y - 59, 72, 90, 300, 225, javafx.scene.shape.ArcType.OPEN);
-                graphics.strokeArc(x + 11, y - 59, 72, 90, 15, 225, javafx.scene.shape.ArcType.OPEN);
-                graphics.setFill(light);
-                graphics.fillOval(x - 73, y + 48, 7, 7);
-                graphics.fillOval(x + 66, y - 27, 6, 6);
-            }
-            case THUNDER -> {
-                drawPolygon(graphics, new double[]{x - 66, x - 43, x - 55, x - 32, x - 61, x - 51},
-                        new double[]{y - 51, y - 51, y - 21, y - 21, y + 23, y - 9});
-                drawPolygon(graphics, new double[]{x + 66, x + 43, x + 55, x + 32, x + 61, x + 51},
-                        new double[]{y - 51, y - 51, y - 21, y - 21, y + 23, y - 9});
-                graphics.setFill(light);
-                graphics.fillOval(x - 56, y - 5, 12, 12);
-                graphics.fillOval(x + 44, y - 5, 12, 12);
-                graphics.setStroke(light);
-                graphics.setLineWidth(3);
-                graphics.strokeOval(x - 76, y - 77, 152, 152);
-            }
-        }
-    }
-
-    private void drawLeaf(GraphicsContext graphics, double x, double y, double rotation,
-                          Color primary, Color light) {
-        graphics.save();
-        graphics.translate(x, y);
-        graphics.rotate(rotation);
-        graphics.setFill(primary.brighter());
-        graphics.fillOval(-8, -20, 16, 36);
-        graphics.setStroke(light);
-        graphics.setLineWidth(1.5);
-        graphics.strokeLine(0, -16, 0, 12);
-        graphics.restore();
-    }
-
-    private void drawPolygon(GraphicsContext graphics, double[] x, double[] y) {
-        graphics.fillPolygon(x, y, x.length);
-    }
-
-    private static String bossPrimary(Element element) {
-        return switch (element) {
-            case WATER -> "#378bb5";
-            case FIRE -> "#d26745";
-            case GRASS -> "#719d55";
-            case ROCK -> "#928267";
-            case AIR -> "#8bbab6";
-            case THUNDER -> "#c3a23e";
-        };
-    }
-
-    private static String bossHighlight(Element element) {
-        return switch (element) {
-            case WATER -> "#94e2e8";
-            case FIRE -> "#ffd17c";
-            case GRASS -> "#c1df82";
-            case ROCK -> "#e2d4b0";
-            case AIR -> "#e1fbec";
-            case THUNDER -> "#fff09a";
-        };
     }
 
     private void logBossResponse() {

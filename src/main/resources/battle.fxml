@@ -8,6 +8,7 @@
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
@@ -40,24 +41,25 @@
 
     <center>
         <VBox alignment="CENTER" spacing="10">
-            <HBox fx:id="battlefield" alignment="CENTER" spacing="24" styleClass="battlefield">
-                <Canvas fx:id="bossArtworkCanvas" width="238" height="218"/>
-                <VBox alignment="CENTER_LEFT" spacing="12" minWidth="330" prefWidth="430" maxWidth="480">
+            <StackPane fx:id="battlefield" styleClass="battlefield" VBox.vgrow="ALWAYS">
+                <VBox alignment="CENTER_LEFT" spacing="8" minWidth="380" prefWidth="440" maxWidth="440"
+                      maxHeight="-Infinity" styleClass="boss-panel" StackPane.alignment="BOTTOM_CENTER">
+                    <StackPane.margin><Insets bottom="24"/></StackPane.margin>
                     <Label text="GUARDIÃO ELEMENTAL" styleClass="eyebrow"/>
                     <Label fx:id="bossElementLabel" text="ÁGUA" styleClass="boss-title"/>
                     <Label fx:id="bossHealthLabel" styleClass="health-text"/>
-                    <ProgressBar fx:id="bossHealthBar" prefWidth="420" maxWidth="460"
+                    <ProgressBar fx:id="bossHealthBar" prefWidth="400" maxWidth="400"
                                  progress="1" styleClass="boss-bar"/>
                     <Label text="VANTAGEM ×1,5     •     OUTROS ×0,5"
                            styleClass="combat-rule"/>
                 </VBox>
-                <VBox alignment="CENTER" spacing="3" styleClass="wheel-panel">
+                <VBox alignment="CENTER" spacing="3" maxWidth="-Infinity" maxHeight="-Infinity"
+                      styleClass="wheel-panel, boss-panel" StackPane.alignment="CENTER_RIGHT">
                     <Label text="CICLO ELEMENTAL" styleClass="tiny-title"/>
                     <Canvas fx:id="elementCycleCanvas" width="172" height="132"/>
                     <Label text="SETA = VENCE" styleClass="wheel-hint"/>
                 </VBox>
-            </HBox>
-
+            </StackPane>
             <HBox fx:id="handBox" alignment="CENTER" spacing="12"/>
             <Label fx:id="comboLabel" visible="false" managed="false" styleClass="combo-callout"/>
         </VBox>

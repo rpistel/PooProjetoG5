@@ -104,11 +104,16 @@
 
 .battlefield {
     -fx-min-height: 240px;
-    -fx-pref-height: 250px;
-    -fx-max-height: 270px;
-    -fx-background-color: linear-gradient(to bottom right, #111b20, #1b282b 52%, #11181c);
-    -fx-background-radius: 4;
+    -fx-pref-height: 300px;
+    -fx-max-height: 460px;
+    -fx-background-color: transparent;
     -fx-padding: 4 22 8 22;
+}
+.battle-screen {
+    -fx-background-image: url("images/battle-bg.jpg");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: cover;
 }
 .battle-screen.theme-water {
     -fx-background-color: linear-gradient(to bottom right, #09131a, #10232d 48%, #0c171e);
@@ -128,24 +133,6 @@
 .battle-screen.theme-thunder {
     -fx-background-color: linear-gradient(to bottom right, #15130c, #29240f 48%, #14130e);
 }
-.battlefield.theme-water {
-    -fx-background-color: linear-gradient(to right, #10212a, #193542 48%, #10212a);
-}
-.battlefield.theme-fire {
-    -fx-background-color: linear-gradient(to right, #211312, #351e1b 48%, #211312);
-}
-.battlefield.theme-grass {
-    -fx-background-color: linear-gradient(to right, #142016, #23321f 48%, #142016);
-}
-.battlefield.theme-rock {
-    -fx-background-color: linear-gradient(to right, #1d1b16, #302a20 48%, #1d1b16);
-}
-.battlefield.theme-air {
-    -fx-background-color: linear-gradient(to right, #121d1f, #21302e 48%, #121d1f);
-}
-.battlefield.theme-thunder {
-    -fx-background-color: linear-gradient(to right, #211e11, #342c16 48%, #211e11);
-}
 .boss-title {
     -fx-text-fill: #f3ead4;
     -fx-font-size: 27px;
@@ -157,6 +144,11 @@
     -fx-font-weight: bold;
 }
 .wheel-panel { -fx-padding: 3 6 3 6; }
+.boss-panel {
+    -fx-background-color: rgba(8, 5, 20, 0.5);
+    -fx-background-radius: 10;
+    -fx-padding: 10 14 10 14;
+}
 .wheel-hint { -fx-text-fill: #879992; -fx-font-size: 9px; -fx-font-weight: bold; }
 .boss-bar, .player-bar {
     -fx-pref-height: 11px;
@@ -180,7 +172,8 @@
 }
 .action-dock {
     -fx-min-height: 82px;
-    -fx-background-color: rgba(12, 22, 26, 0.12);
+    -fx-background-color: rgba(8, 5, 20, 0.62);
+    -fx-background-radius: 10;
     -fx-padding: 8 4 8 4;
 }
 .die {
@@ -262,7 +255,7 @@
     -fx-border-radius: 18;
 }
 .log {
-    -fx-control-inner-background: #17272b;
+    -fx-control-inner-background: #150d2b;
     -fx-text-fill: #aab8b2;
     -fx-font-size: 10px;
     -fx-background-radius: 8;
@@ -270,4 +263,4 @@
     -fx-border-radius: 8;
     -fx-border-width: 1;
 }
-.log .content { -fx-background-color: #17272b; }
+.log .content { -fx-background-color: #150d2b; }
