@@ -42,7 +42,6 @@ import java.util.Locale;
  {@link InvalidMoveException} e a mensagem é mostrada ao jogador.
  */
 public class BattleController {
-    private static final int PLAYER_LIFE = 100;
     private static final double RESULT_DELAY_SECONDS = 1.4;
 
     @FXML private Label scoreLabel;
@@ -87,7 +86,7 @@ public class BattleController {
     void init(ScreenManager screens, ScoreService scoreService, Difficulty difficulty) {
         this.screens = screens;
         this.scoreService = scoreService;
-        Player player = new Player(PLAYER_LIFE);
+        Player player = new Player(difficulty.getPlayerLife());
         Boss boss = new Boss(difficulty.getBossLife(), Element.WATER, difficulty.getBossDamage());
         state = new GameState(player, boss, difficulty);
         engine = new GameEngine(state, new DeckService(), new DiceService(),
@@ -330,4 +329,3 @@ public class BattleController {
         };
     }
 }
-

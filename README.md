@@ -38,17 +38,20 @@ Quando o baralho acaba, o descarte é baralhado e passa a ser o novo baralho.
 
 Água vence Fogo, Fogo vence Erva, Erva vence Pedra, Pedra vence Ar, Ar vence
 Trovão e Trovão vence Água. Uma carta com vantagem sobre o elemento do boss causa
-x1,5 de dano; com desvantagem, x0,5. O boss começa em Água e roda
-Fogo, Erva, Pedra, Ar, Trovão, Água no fim de cada ronda.
+x1,5 de dano; com desvantagem ou com o mesmo elemento, causa x0,5. O boss começa
+em Água e roda Fogo, Erva, Pedra, Ar, Trovão, Água no fim de cada ronda.
 
 ### Dano
 
 ```
-dano da carta = (6 + 2 x valor) x fator elemental x multiplicador da dificuldade
-dano do ataque = soma do dano das cartas x combo
+dano da carta = (5 + valor) x fator elemental x multiplicador da dificuldade
+dano do ataque = dano do elemento escolhido x combo
 ```
 
-O arredondamento é feito só no fim. Combos (só se aplica o maior):
+Se forem jogados elementos diferentes, só causam dano as cartas do elemento com
+maior vantagem contra o boss. Se houver empate na vantagem, conta o grupo que
+causaria mais dano. Os combos só se aplicam a cartas do mesmo elemento e só se
+aplica o maior combo. O arredondamento é feito só no fim:
 
 | Combo | Condição | Multiplicador |
 |---|---|---:|
@@ -59,13 +62,11 @@ O arredondamento é feito só no fim. Combos (só se aplica o maior):
 
 ### Dificuldade
 
-| Nível | Vida do boss | Dano das cartas | Contra-ataque do boss | Fator da pontuação |
-|---|---:|---:|---:|---:|
-| Fácil | 70 | x1,2 | 16 | x1,0 |
-| Normal | 100 | x1,0 | 16 | x1,5 |
-| Difícil | 140 | x0,9 | 22 | x2,0 |
-
-O jogador tem sempre 100 de vida.
+| Nível | Vida do jogador | Vida do boss | Dano das cartas | Contra-ataque do boss | Fator da pontuação |
+|---|---:|---:|---:|---:|---:|
+| Fácil | 120 | 80 | x1,1 | 12 | x1,0 |
+| Normal | 100 | 100 | x1,0 | 16 | x1,5 |
+| Difícil | 100 | 130 | x0,9 | 20 | x2,0 |
 
 ### Pontuação e recorde
 

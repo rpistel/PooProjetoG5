@@ -6,6 +6,7 @@ import model.Boss;
 import model.Card;
 import model.ComboRule;
 import model.Difficulty;
+import model.Element;
 
 import java.util.HashMap;
 import java.util.List;
@@ -67,6 +68,9 @@ public class CombatService {
      */
     public Optional<ComboRule> findCombo(List<Card> cards) {
         Objects.requireNonNull(cards, "As cartas não podem ser nulas");
+        if (cards.size() < 2 || !hasSingleElement(cards)) {
+            return Optional.empty();
+        }
         ComboRule best = null;
         for (ComboRule rule : COMBO_RULES) {
             if (rule.matches(cards)
@@ -96,14 +100,34 @@ public class CombatService {
             throw new IllegalArgumentException(exception.getMessage(), exception);
         }
 
-        double base = 0;
-        for (Card card : cards) {
-            base += card.baseDamage()
-                    * card.getElement().damageMultiplierAgainst(boss.getElement())
-                    * difficulty.getMultiplier();
+        double bestElementMultiplier = -1;
+        double bestDamage = 0;
+        for (Element element : Element.values()) {
+            List<Card> matchingCards = cards.stream()
+                    .filter(card -> card.getElement() == element)
+                    .toList();
+            if (matchingCards.isEmpty()) {
+                continue;
+            }
+
+            double elementMultiplier = element.damageMultiplierAgainst(boss.getElement());
+            double base = matchingCards.stream()
+                    .mapToDouble(Card::baseDamage)
+                    .sum() * elementMultiplier * difficulty.getMultiplier();
+            double comboMultiplier = findCombo(matchingCards)
+                    .map(ComboRule::getMultiplier).orElse(1.0);
+            double damage = base * comboMultiplier;
+            if (elementMultiplier > bestElementMultiplier
+                    || (elementMultiplier == bestElementMultiplier && damage > bestDamage)) {
+                bestElementMultiplier = elementMultiplier;
+                bestDamage = damage;
+            }
         }
-        double comboMultiplier = findCombo(cards).map(ComboRule::getMultiplier).orElse(1.0);
-        return Math.max(1, (int) Math.round(base * comboMultiplier));
+        return Math.max(1, (int) Math.round(bestDamage));
+    }
+
+    private static boolean hasSingleElement(List<Card> cards) {
+        return cards.stream().allMatch(card -> card.getElement() == cards.get(0).getElement());
     }
 
     private static int highestValueCount(List<Card> cards) {

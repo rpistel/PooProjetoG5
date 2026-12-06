@@ -77,7 +77,7 @@ public enum Element {
         if (beats(other)) {
             return ADVANTAGE_MULTIPLIER;
         }
-        if (isWeakAgainst(other)) {
+        if (other == this || isWeakAgainst(other)) {
             return DISADVANTAGE_MULTIPLIER;
         }
         return 1.0;
